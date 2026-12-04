@@ -2934,6 +2934,14 @@ function obtenerDistribucionAcademicaCRM(responsable){
  function agrupar(m){return Object.keys(m).map(function(n){return {nombre:n,total:m[n]};}).sort(function(a,b){return b.total-a.total||a.nombre.localeCompare(b.nombre);});}
  return {total:Object.keys(vistos).length,escuelas:agrupar(escuelas),programas:agrupar(programas),periodo:CRM_PERIODO_};
 }
+// Último seguimiento confirmado del operador en el periodo seleccionado, entre equipos.
+function obtenerUltimaGestionOperadorCRM(idEsperado){
+ var perfil=obtenerOperadorGestionCRM(),actor=perfil.operador;if(!actor)return {ultimo:null};if(idEsperado&&String(actor.id)!==String(idEsperado))throw new Error('El responsable cambió en otra ventana. Vuelve a seleccionar tu nombre.');
+ var nombre=normalizarNombreResponsable_(actor.nombre),ultimo=null,marca=-Infinity;
+ crmTabla_('SEGUIMIENTOS').records.forEach(function(r,i){var v=r.values;if(r.deleted||String(v[26])!==String(CRM_PERIODO_||CRM_BASE_)||normalizarNombreResponsable_(v[7])!==nombre)return;var t=marcaTiempoSeguimiento_(v,i);if(t>=marca){marca=t;ultimo=v;}});
+ if(!ultimo)return {ultimo:null};var doc=crmDocumento_(ultimo[4]),m=crmIndiceMaestro_()[doc];
+ return {ultimo:{documento:doc,nombre:m?m.values[1]:String(ultimo[5]||doc),resultado:String(ultimo[15]||''),fecha:ultimo[1] instanceof Date?Utilities.formatDate(ultimo[1],Session.getScriptTimeZone(),'dd/MM/yyyy'):String(ultimo[1]||''),hora:String(ultimo[2]||''),responsable:actor.nombre,periodo:CRM_PERIODO_||CRM_BASE_,idSeg:String(ultimo[0]||'')}};
+}
 
 // Revisión de un registro: evita sobrescribir una edición realizada en otra ventana.
 function crmVersionSeguimiento_(id){var vista=hojaCrm_(SpreadsheetApp.getActiveSpreadsheet(),'SEGUIMIENTOS'),r=vista.entries.find(function(r){return String(r.values[0])===String(id);});return r?crmHuella_(r.values):'';}
@@ -2981,7 +2989,8 @@ function crmLlamar(periodo,nombre,args,operadorToken){
     'obtenerOperadorGestionCRM':obtenerOperadorGestionCRM,
     'guardarOperadorGestionCRM':guardarOperadorGestionCRM,
     'obtenerHistorialIntegralCRM':obtenerHistorialIntegralCRM,
-    'obtenerDistribucionAcademicaCRM':obtenerDistribucionAcademicaCRM
+    'obtenerDistribucionAcademicaCRM':obtenerDistribucionAcademicaCRM,
+    'obtenerUltimaGestionOperadorCRM':obtenerUltimaGestionOperadorCRM
   };
   if(typeof enviarLoteCorreosMasivos==='function')permitidas.enviarLoteCorreosMasivos=enviarLoteCorreosMasivos;
   if(!Object.prototype.hasOwnProperty.call(permitidas,nombre))throw new Error('Función no disponible en este proyecto: '+nombre);

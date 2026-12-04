@@ -2126,6 +2126,69 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 .ui4-history-item{border:1px solid #b7d0be;border-left:4px solid #28784f;border-radius:9px;margin:10px 0;background:#fff;padding:12px}.ui4-history-item summary{cursor:pointer;color:#184a31;font-weight:700;line-height:1.6}.ui4-history-item dl{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:6px;margin:12px 0;font-size:12px}.ui4-history-item dt{font-weight:700}.ui4-history-item dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.ui4-history-item a{color:#1763a2;text-decoration:underline}.ui4-chart-scroll{max-height:410px;overflow:auto}.ui4-chart-row{display:grid;grid-template-columns:minmax(120px,40%) 1fr 42px;gap:10px;align-items:center;margin:10px 0;font-size:12px}.ui4-chart-track{height:15px;background:#edf2ee;border-radius:5px;overflow:hidden}.ui4-chart-bar{height:100%;background:#28784f;border-radius:5px;animation:ui4Barra .4s ease-out;transform-origin:left}.ui4-chart-row:nth-child(even) .ui4-chart-bar{background:#529d73}#ui4HistorialModal .modal-body{max-height:70vh;overflow:auto}#ui4HistorialModal .modal-content{border-radius:12px}#ui4HistorialModal .modal-title{color:#173f30}
 @keyframes ui4Invitar{50%{box-shadow:0 0 0 5px #8fbe5833;transform:translateY(-2px)}}@keyframes ui4Barra{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){body.ui2 .ui4-invitar,.ui4-chart-bar{animation:none!important}}
+</style><style>body.ui2 #menuAccionesDashboard .accion-menu-item{border:1px solid transparent;border-left-width:4px;border-radius:9px;margin:6px 0;padding:11px 10px;animation:ui6Opcion .22s ease-out both;transition:transform .15s,box-shadow .15s}
+body.ui2 #menuAccionesDashboard #accionRegistrarSeguimiento{background:#e7f5e9;border-color:#74b88a;color:#175b30;animation-delay:.03s}
+body.ui2 #menuAccionesDashboard #accionVerResultadoEditar{background:#e8f2ff;border-color:#83aee3;color:#194f8e;animation-delay:.09s}
+body.ui2 #menuAccionesDashboard #accionVerHistorial{background:#f1eaff;border-color:#b39ada;color:#623593;animation-delay:.15s}
+body.ui2 #menuAccionesDashboard .accion-menu-item small{color:inherit;opacity:.88;font-size:11px}body.ui2 #menuAccionesDashboard .accion-menu-item:hover{transform:translateX(3px);box-shadow:0 3px 9px #183e2720}body.ui2 #menuAccionesDashboard .accion-menu-item:focus-visible{outline:3px solid currentColor;outline-offset:2px}body.ui2 #menuAccionesDashboard .accion-menu-item .accion-menu-icon{background:#ffffffb8;color:inherit;border-radius:7px}
+#ui6RevisionBarra{padding:11px 12px;border:1px solid #a9c9b3;border-radius:10px;background:#f3f9f4;margin-top:12px}#ui6RevisionBarra .ui6-recorrido{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#ui6RevisionPosicion{flex:1;font-size:12px;color:#24543a}#ui6UltimoRegistro{margin-top:8px;padding-top:8px;border-top:1px solid #d5e6d9;font-size:12px;line-height:1.6;overflow-wrap:anywhere}#ui6RevisionBarra .btn{font-size:12px;padding:7px 11px;border-radius:7px}#crmHistorialPeriodos{margin-top:16px}#crmHistorialPeriodos>summary{padding:12px 14px;color:#26583c;font-weight:700;cursor:pointer;background:#edf5ef;border-radius:9px}#crmHistorialPeriodos[open]>summary{border-bottom:1px solid #c6dccd}
+@keyframes ui6Opcion{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){body.ui2 #menuAccionesDashboard .accion-menu-item{animation:none!important;transition:none!important}}
+</style><style>body.ui2 #ui6RevisionBarra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0;padding:7px 10px;border:1px solid #d6e2da;background:#f6f9f7;border-radius:8px;box-shadow:none}
+body.ui2 #ui6RevisionBarra .ui6-recorrido{display:flex;gap:6px;align-items:center;flex:0 1 auto;flex-wrap:wrap}
+body.ui2 #ui6RevisionPosicion{flex:none;font-size:11px;min-width:75px}
+body.ui2 #ui6RevisionBarra .btn{font-size:11px;line-height:1.3;padding:5px 8px;min-height:29px;white-space:nowrap}
+body.ui2 #ui6UltimoRegistro{border:0;border-left:1px solid #d6e2da;padding:0 0 0 10px;margin:0;flex:1;min-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:#315440}
+body.ui2 #selEstudianteGestion.ui7-seleccion-activa{background-color:#eaf3ff!important;border:2px solid #4c8edb!important;color:#18477e!important;font-weight:600}
+body.ui2 #selEstudianteGestion.ui7-seleccion-ultimo{background-color:#e2f4e8!important;border-color:#32945a!important;color:#175a30!important}
+body.ui2 #selEstudianteGestion option{font-weight:400;background:#fff;color:#223e32}
+body.ui2 #selEstudianteGestion option:checked{background:#d9eafe;color:#174779}
+body.ui2 #selEstudianteGestion option.ui7-opcion-ultimo{background:#dcf3e3;color:#195735;font-weight:700}
+body.ui2 #vistaGestion .search-hero .form-label{display:block;margin-bottom:5px;min-height:18px;font-size:12px}
+body.ui2 #vistaGestion .search-hero .form-control,body.ui2 #vistaGestion .search-hero .form-select,body.ui2 #vistaGestion .search-hero #btnBuscarEstudiante{height:40px;min-height:40px;font-size:12px;box-sizing:border-box}
+@media(max-width:650px){body.ui2 #ui6RevisionBarra{gap:6px;padding:7px}body.ui2 #ui6UltimoRegistro{flex-basis:100%;border-left:0;border-top:1px solid #d6e2da;padding:6px 0 0;white-space:normal;font-size:10px}body.ui2 #ui6RevisionBarra .ui6-recorrido{width:100%}}
+body.ui2 #vistaGestion .search-hero>.card-body>.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.4fr);gap:12px;align-items:end;margin:0}
+body.ui2 #vistaGestion .search-hero>.card-body>.row>div{width:100%;min-width:0;padding:0;margin:0}
+body.ui2 #vistaGestion .search-hero .form-control,body.ui2 #vistaGestion .search-hero .form-select{width:100%;min-width:0}
+body.ui2 #vistaGestion .search-hero .input-group{display:flex;flex-wrap:nowrap}
+body.ui2 #vistaGestion .search-hero .input-group .form-control{flex:1;width:0}
+body.ui2 #vistaGestion .search-hero .form-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1050px){body.ui2 #vistaGestion .search-hero>.card-body>.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.ui2 #vistaGestion .search-hero #bloqueListaEstudianteGestion{grid-column:1/-1}}
+@media(max-width:650px){body.ui2 #vistaGestion .search-hero>.card-body>.row{grid-template-columns:minmax(0,1fr)}}
+</style><style>body.ui2 #guiaFlujoGestion{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 10px!important}
+body.ui2 #guiaFlujoGestion>.d-flex,body.ui2 #guiaFlujoGestion .workflow-steps,body.ui2 #guiaFlujoGestion .guia-gestion-mensaje{display:none!important}
+body.ui2 #guiaFlujoGestion>.ayuda-contextual{margin:0}
+.ui8-selector{position:relative;min-width:0;width:100%}
+body.ui2 #vistaGestion .ui8-selector select{appearance:none!important;-webkit-appearance:none!important;padding-right:42px!important;border:2px solid #83b49a;border-radius:8px;cursor:pointer;background-image:none!important}
+.ui8-selector .ui8-flecha{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:5px;background:#dceee3;color:#174c30;pointer-events:none}
+.ui8-selector:focus-within .ui8-flecha{background:#c7e4d3;color:#103c25}
+.ui8-selector select:focus-visible{outline:3px solid #83b8ec;outline-offset:2px}
+.ui8-flecha svg{width:20px;height:20px}
+body.ui2 #crmHistorialPeriodos{padding:0;border:1px solid #c7dccf;border-left:4px solid #4c9471;background:#f5faf7;border-radius:9px}
+body.ui2 #crmHistorialPeriodos .card-body{padding:12px 14px!important}
+body.ui2 #crmHistorialPeriodosContenido p{margin:6px 0;font-size:12px;line-height:1.55}
+body.ui2 #crmHistorialPeriodos .ui8-historial-completo{font-size:11px}
+</style><style>body.ui2.ui9-en-gestion .ui2-topbar .ui2-search{display:none!important}
+body.ui2.ui9-en-gestion .ui2-topbar .ui2-identity{margin-left:auto}
+body.ui2 .ui9-filtros-resumen{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body.ui2 .ui9-filtro{flex:1 1 170px;max-width:235px;min-width:0}
+body.ui2 #vistaDashboard .ui9-filtro select{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;cursor:pointer;padding-right:40px!important;width:100%;min-height:38px;border:1.5px solid #98b8a4;border-radius:8px;background-color:#fff}
+body.ui2 #vistaDashboard .ui9-filtro select:focus-visible{outline:3px solid #94bff0;outline-offset:2px}
+body.ui2 .ui9-recargar{width:35px;min-height:35px;padding:4px!important;font-size:20px!important;border:1px solid #b9cfc0!important;border-radius:8px;color:#34704d;background:#f8fbf9!important;flex:none}
+body.ui2 .ui9-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:7px 14px 10px;padding:9px 11px;background:#f1f7f3;border:1px solid #c7ddce;border-radius:9px}
+body.ui2 .ui9-cantidad{font-size:12px;color:#17482c;font-weight:700;background:#deeee3;border-radius:7px;padding:7px 10px}
+body.ui2 .ui9-paginas-controles{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px}
+body.ui2 .ui9-paginas-controles .btn{font-size:12px;min-height:34px;padding:6px 10px;border-radius:7px;border:1px solid #82af92;background:#fff;color:#215b37;transition:background .15s,box-shadow .15s}
+body.ui2 .ui9-paginas-controles .btn:hover:not(:disabled){background:#deeee3;box-shadow:0 2px 6px #214e2c22}
+body.ui2 .ui9-paginas-controles .btn:focus-visible{outline:3px solid #7db7ed;outline-offset:2px}
+body.ui2 .ui9-paginas-controles .btn:disabled{opacity:.45;cursor:not-allowed}
+body.ui2 .ui9-resaltar .ui9-cantidad{animation:ui9Contar .65s ease-out}
+body.ui2 .ui9-resaltar #crmPaginaSiguiente:not(:disabled){animation:ui9Avanzar .55s ease-in-out 2}
+body.ui2 .ui9-resaltar #crmPaginaAnterior:not(:disabled){animation:ui9Retroceder .55s ease-in-out 2}
+@keyframes ui9Contar{50%{box-shadow:0 0 0 5px #70a98422;background:#c8e3d2}}
+@keyframes ui9Avanzar{50%{transform:translateX(3px);background:#d4e9db}}
+@keyframes ui9Retroceder{50%{transform:translateX(-3px);background:#d4e9db}}
+@media(max-width:650px){body.ui2 .ui9-filtros-resumen{width:100%;flex-direction:column;align-items:stretch}body.ui2 .ui9-filtro{max-width:100%;flex:auto;width:100%}body.ui2 .ui9-recargar{align-self:flex-end}body.ui2 .ui9-pagination{margin:7px 9px 10px;padding:8px}body.ui2 .ui9-paginas-controles{width:100%;justify-content:space-between;gap:5px}body.ui2 #crmPaginaTexto{font-size:10px;flex:1;text-align:center}}
+@media(prefers-reduced-motion:reduce){body.ui2 .ui9-resaltar .ui9-cantidad,body.ui2 .ui9-resaltar #crmPaginaAnterior,body.ui2 .ui9-resaltar #crmPaginaSiguiente{animation:none!important;transition:none!important}}
 </style></head>
 <body class="ui2">
 <div id="toastContainer"></div>
@@ -2192,11 +2255,11 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 <div class="card">
 <div class="card-header d-flex flex-wrap justify-content-between align-items-center">
 <span class="fw-bold text-dark">Listado de estudiantes</span>
-<div class="d-flex gap-2">
-<select class="form-select form-select-sm" id="selRespDashboard" onchange="cambiarResponsableDashboard()">
+<div class="d-flex gap-2 ui9-filtros-resumen">
+<div class="ui8-selector ui9-filtro"><select class="form-select form-select-sm" id="selRespDashboard" onchange="cambiarResponsableDashboard()">
 <option value="Todos">Todos los responsables</option>
-</select>
-<select class="form-select form-select-sm" id="selFiltroDashboard" onchange="cargarDashboard()">
+</select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="ui8-selector ui9-filtro"><select class="form-select form-select-sm" id="selFiltroDashboard" onchange="cargarDashboard()">
 <option selected="" value="Todos">Todos los estados</option>
 <option value="Contactados">📞 Todos los contactados</option>
 <option value="Sin Gestionar">⏳ Pendientes de contacto</option>
@@ -2209,12 +2272,12 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 <option value="No contactar">🛑 No contactar</option>
 <option value="Datos de contacto incorrecto">☎️ Datos de contacto incorrecto</option>
 <option value="No Matriculados">❌ Todos los no matriculados</option>
-<option value="Terminó su plan de estudios">Terminó su plan de estudios</option><option value="Pendiente opción de grado">Pendiente opción de grado</option><option value="Requiere acompañamiento">Requiere acompañamiento</option></select>
-<button class="btn btn-sm btn-outline-primary" onclick="cargarDashboard()">Actualizar</button>
+<option value="Terminó su plan de estudios">Terminó su plan de estudios</option><option value="Pendiente opción de grado">Pendiente opción de grado</option><option value="Requiere acompañamiento">Requiere acompañamiento</option></select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<button type="button" class="btn ui9-recargar" onclick="cargarDashboard()" title="Recargar los datos del listado. Los filtros se aplican automáticamente." aria-label="Recargar datos del listado">↻</button>
 </div>
 </div>
 <div class="card-body p-0">
-<p class="small text-muted px-3 pt-3 mb-2" id="resumenFiltroDashboard" role="status"></p><nav class="d-flex align-items-center justify-content-end gap-2 px-3 py-2" aria-label="Páginas de estudiantes"><button id="crmPaginaAnterior" class="btn btn-sm btn-outline-secondary" onclick="moverPaginaDashboardCrm(-1)">Anterior</button><span id="crmPaginaTexto" class="small" role="status"></span><button id="crmPaginaSiguiente" class="btn btn-sm btn-outline-secondary" onclick="moverPaginaDashboardCrm(1)">Siguiente</button></nav>
+<p class="small text-muted px-3 pt-3 mb-2" id="resumenFiltroDashboard" role="status"></p><nav class="ui9-pagination" id="ui9Paginacion" aria-label="Páginas de estudiantes"><span class="ui9-cantidad" id="ui9CantidadEstudiantes" role="status" aria-live="polite">Cargando estudiantes…</span><div class="ui9-paginas-controles"><button type="button" id="crmPaginaAnterior" class="btn btn-sm btn-outline-secondary" onclick="moverPaginaDashboardCrm(-1)" aria-label="Ver página anterior de estudiantes">← Anterior</button><span id="crmPaginaTexto" class="small"></span><button type="button" id="crmPaginaSiguiente" class="btn btn-sm btn-outline-secondary" onclick="moverPaginaDashboardCrm(1)" aria-label="Ver página siguiente de estudiantes">Siguiente →</button></div></nav>
 <div class="table-responsive dashboard-table-wrap">
 <table class="table table-hover align-middle mb-0" id="tablaResumenPrincipal">
 <thead class="table-light sticky-top">
@@ -2257,13 +2320,13 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 </div>
 <!-- VISTA GESTIÓN -->
 <div id="vistaGestion">
-<section class="card mb-3" id="crmHistorialPeriodos" hidden><div class="card-body py-2"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2"><strong class="small">Historial del estudiante por periodo</strong><button type="button" class="btn btn-sm btn-outline-primary" onclick="abrirEditorContactoCrm()">Actualizar correos y teléfonos</button></div><div id="crmHistorialPeriodosContenido" class="mt-2"></div></div></section>
+<section class="card mb-3" id="crmHistorialPeriodos" hidden><div class="card-body py-2"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2"><strong class="small">Historial del estudiante por periodo</strong><button type="button" class="btn btn-sm btn-outline-success ui8-historial-completo" onclick="ui4VerHistorialActual()">Consultar todos los seguimientos</button><button type="button" class="btn btn-sm btn-outline-primary" onclick="abrirEditorContactoCrm()">Actualizar correos y teléfonos</button></div><div id="crmHistorialPeriodosContenido" class="mt-2"></div></div></section>
 <div class="workflow-guide" id="guiaFlujoGestion">
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
 <div><strong>Flujo de gestión</strong><div class="helper-text">Sigue los pasos de izquierda a derecha.</div></div>
 <button class="btn btn-sm btn-outline-secondary" onclick="cambiarVista('dashboard')">← Volver al listado</button>
 </div>
-<span class="ayuda-contextual"><button type="button" class="boton-ayuda-contextual" aria-label="Ayuda: flujo" aria-expanded="false" aria-controls="ayuda-flujo" onclick="alternarAyudaContextual(this)">?</button><span>Ayuda</span></span><div id="ayuda-flujo" class="texto-ayuda-contextual" hidden>Recorre los pasos de izquierda a derecha. La animación presenta el recorrido y el recuadro «Estás aquí» marca tu paso actual. Al terminar se mostrará el resultado final guardado.</div><div class="workflow-steps">
+<span class="ayuda-contextual"><button type="button" class="boton-ayuda-contextual" aria-label="Ayuda para gestionar" aria-expanded="false" aria-controls="ayuda-flujo" onclick="alternarAyudaContextual(this)">?</button><span>Ayuda</span></span><div id="ayuda-flujo" class="texto-ayuda-contextual" hidden>Elige un responsable y un estudiante. Puedes usar «Retomar último» para abrir el último estudiante con un seguimiento confirmado, o «Ir al primero» si aún no hay registros. Pulsa «Contactar estudiante», completa el resultado y guarda. Los antecedentes se muestran al final de la ficha. El borrador se conserva si cambias de pestaña o falla el guardado.</div><div class="workflow-steps">
 <div class="workflow-step active" id="pasoFlujo1" style="--demora-paso:0.0s"><span class="step-number">1</span>Seleccionar estudiante</div>
 <div class="workflow-step" id="pasoFlujo2" style="--demora-paso:0.65s"><span class="step-number">2</span>Contactar</div>
 <div class="workflow-step" id="pasoFlujo3" style="--demora-paso:1.3s"><span class="step-number">3</span>Registrar resultado</div>
@@ -2283,15 +2346,12 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 </div>
 <div class="col-lg-3" id="bloqueFiltroResponsableGestion">
 <label class="form-label fw-semibold mb-1" for="selRespGestion">Filtrar por responsable</label>
-<select class="form-select" id="selRespGestion" onchange="cambiarResponsableGestion()"><option value="Todos">Todos los responsables</option></select>
+<div class="ui8-selector"><select class="form-select" id="selRespGestion" onchange="cambiarResponsableGestion()"><option value="Todos">Todos los responsables</option></select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div>
 <div class="col-lg-5" id="bloqueListaEstudianteGestion">
-<label class="form-label fw-semibold mb-1" for="selEstudianteGestion">O seleccionar de la lista</label>
-<select class="form-select" id="selEstudianteGestion" onchange="seleccionarDesdeLista()"><option value="">-- Seleccionar estudiante --</option></select>
+<label class="form-label fw-semibold mb-1" for="selEstudianteGestion">Seleccionar estudiante</label>
+<div class="ui8-selector"><select class="form-select" id="selEstudianteGestion" onchange="seleccionarDesdeLista()"><option value="">-- Seleccionar estudiante --</option></select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div id="ui6RevisionBarra"><div class="ui6-recorrido"><button type="button" class="btn btn-outline-success" id="ui8RetomarUltimo" onclick="ui8RetomarUltimo()">Retomar último</button><span id="ui6RevisionPosicion" role="status"></span><button type="button" class="btn btn-outline-primary" onclick="ui7AbrirSeleccionado()" title="Abrir la ficha del estudiante seleccionado">Abrir</button><button type="button" class="btn btn-outline-success" id="ui6Anterior" onclick="ui6MoverRevision(-1,false)">← Anterior</button><button type="button" class="btn btn-success" id="ui6Siguiente" onclick="ui6MoverRevision(1,false)">Siguiente →</button><button type="button" class="btn btn-outline-primary" hidden id="ui6Continuar" onclick="ui6MoverRevision(1,true)">Continuar después del último registro</button></div><div id="ui6UltimoRegistro" role="status"></div></div>
 </div>
-</div><div class="gestion-masivo-context mt-2" id="accionCorreoMasivoGestion" style="display:none;">
-<div class="gestion-masivo-context-info"><span class="gestion-masivo-kicker">Opciones para el responsable filtrado</span><strong id="gestionMasivoPregunta">¿Qué deseas hacer?</strong><div class="gestion-masivo-responsable-linea">Responsable: <strong id="gestionMasivoResponsableNombre">-</strong></div><small id="gestionMasivoAyuda">Puedes <strong>seleccionar un estudiante</strong> de la lista para gestionarlo individualmente, o usar el botón de la derecha para <strong>registrar correo masivo</strong>.</small><small class="gestion-masivo-conteo"><span id="gestionMasivoConteo">0</span> estudiantes disponibles con este filtro.</small></div>
-<button class="btn btn-primary btn-sm px-3" onclick="abrirCorreoMasivoDesdeGestion()" type="button">✉️ Registrar correo masivo</button>
 </div>
 </div>
 </div>
@@ -2357,7 +2417,7 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 </div>
 </div></div>
 <div class="student-summary-actions" id="heroActionBar"><div class="student-actionbar">
-<button class="btn btn-sm btn-outline-primary" onclick="ui4VerHistorialActual()">Historial</button>
+
 <button class="btn btn-sm btn-outline-secondary" onclick="verResultadosPreviosActual()">Resultados</button>
 </div></div>
 </div>
@@ -3072,6 +3132,8 @@ function reportarErrorCliente(tipo,mensaje,detalle){
       }
 
       function cambiarVista(vista) {
+ if(vista==='gestion'&&document.getElementById('vistaGestion').style.display==='block')return true;
+ if(!ui5AutorizarSalida())return false;
  ui4LimpiarGestion();ui4CerrarHistorial();
         var _destinoSeccion=String(vista||'').toLowerCase();
         if(_destinoSeccion!=='gestionar' && _destinoSeccion!=='gestion'){
@@ -3081,6 +3143,7 @@ function reportarErrorCliente(tipo,mensaje,detalle){
         document.getElementById('vistaDashboard').style.display = vista === 'dashboard' ? 'block' : 'none';
         document.getElementById('vistaGestion').style.display = vista === 'gestion' ? 'block' : 'none';
         document.getElementById('vistaReportes').style.display = vista === 'reportes' ? 'block' : 'none';
+        ui9ActualizarVista(vista);
 
         document.querySelectorAll('.sidebar-main-nav').forEach(function(btn){
           var activa=btn.dataset.vista===vista;
@@ -3089,7 +3152,7 @@ function reportarErrorCliente(tipo,mensaje,detalle){
           btn.setAttribute('aria-current',activa ? 'page' : 'false');
         });
 
-        if(vista === 'gestion') animarEntradaFlujoGestion();
+        if(vista === 'gestion'){animarEntradaFlujoGestion();actualizarAccionCorreoMasivoGestion_();cargarListaGestion();ui6ActualizarRecorrido();}
         if(vista === 'reportes') cargarReportesGraficos();
       }
 
@@ -3618,7 +3681,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
             frag.appendChild(op);
           });
 
-          selEst.replaceChildren(frag);
+          selEst.replaceChildren(frag);if(window.estudianteActual){var actual=String(window.estudianteActual.documento);if(Array.from(selEst.options).some(function(o){return o.value===actual;}))selEst.value=actual;}ui6ActualizarRecorrido();
           ultimoRespListaGestion=resp;
           ultimaCargaListaGestion=Date.now();
 
@@ -3652,6 +3715,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
         var total=document.getElementById('gestionMasivoConteo');
 
         if(!selResp || !box)return;
+ if(document.getElementById('vistaGestion').style.display!=='block'){box.style.display='none';return;}
 
         var responsable=String(selResp.value||'Todos');
         var estudianteSeleccionado=selEst && String(selEst.value||'').trim()!=='';
@@ -3695,6 +3759,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
       }
 
       function cambiarResponsableGestion(){
+ if(!ui5AutorizarSalida()){ui5RestaurarSelector('selRespGestion');return;}
         var input=document.getElementById('inputDocumento');
         if(input)input.value='';
 
@@ -3709,13 +3774,14 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
       }
 
       function buscarGestionAutomatico(){
+ if(ui5GuardandoGestion||ui5HayBorrador())return;
         var input=document.getElementById('inputDocumento');
         var texto=String(input && input.value || '').trim();
 
         // Al escribir nombre/documento se abandona el filtro por responsable y la lista.
         var resp=document.getElementById('selRespGestion');
         var lista=document.getElementById('selEstudianteGestion');
-        if(resp && resp.value!=='Todos') resp.value='Todos';
+        // La búsqueda individual no cambia el filtro de responsable.
         actualizarAccionCorreoMasivoGestion_();
         if(lista) lista.value='';
 
@@ -3748,7 +3814,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
 
       function irEstudiante(documento) {
         cambiarVista('gestion');
-        var resp=document.getElementById('selRespGestion'); if(resp) resp.value='Todos';
+        // Se conserva el responsable elegido.
         var lista=document.getElementById('selEstudianteGestion'); if(lista) lista.value='';
         document.getElementById('inputDocumento').value=documento;
         ejecutarBusqueda(false);
@@ -3772,6 +3838,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
       }
 
       function ejecutarBusquedaPorValor(valor,automatica) {
+ if(!ui5AutorizarSalida())return;
  ++ui4ConsultaVersion;document.getElementById('crmHistorialPeriodos').hidden=true;document.getElementById('crmHistorialPeriodosContenido').replaceChildren();
         valor=String(valor || '').trim();
         if(!valor) return;
@@ -3869,6 +3936,7 @@ function actualizarResultadoActualGestion(datos){
       function mostrarEstudiante(datos) {
         limpiarMensajesTemporalesGestion_();
         window.estudianteActual = datos;
+        document.getElementById('selEstudianteGestion').value=String(datos.documento);ui6ActualizarRecorrido();
         mostrarHistorialPeriodosCrm(datos);
         actualizarResultadoActualGestion(datos);
 
@@ -4738,6 +4806,8 @@ function abrirModalHistorial() {
       }
 
       function abrirRegistroCorreoMasivo(responsableInicial){
+ // Accesible desde Herramientas; conserva el flujo completo de registro masivo.
+ if(ui5GuardandoGestion)return;
         limpiarRegistroCorreoMasivo(false);
 
         var sel=document.getElementById('regCorreoMasivoResponsable');
@@ -6064,6 +6134,7 @@ function abrirModalHistorial() {
       }
 
       function volverACanalesDesdeRegistro(){
+ if(ui5GuardandoGestion)return;
         var modal=document.getElementById('modalRegistroGestion');
         var inst=bootstrap.Modal.getInstance(modal);
         if(inst)inst.hide();
@@ -6072,6 +6143,7 @@ function abrirModalHistorial() {
       }
 
       function cancelarRegistroGestionSinGuardar(){
+ if(ui5GuardandoGestion){mostrarToast('Espera la confirmación del guardado.','info');return;}
         if(!confirm('¿Deseas cancelar este registro? No se guardará la gestión actual.'))return;
 
         canalActual='';
@@ -6084,6 +6156,7 @@ function abrirModalHistorial() {
         if(inst)inst.hide();
 
         if(typeof vistaAcademicaGestion_==='function')vistaAcademicaGestion_();
+        ui4LimpiarGestion();
       }
 
       function mostrarBloqueGestion_(id,visible){
@@ -7119,6 +7192,7 @@ function activarPegado() { document.getElementById('zonaEvidencia').focus(); doc
       }
 
 function generarResumenYGuardar() {
+ if(ui5GuardandoGestion)return;
         var numSeg=document.getElementById('selNumSeguimiento').value;
         var estado=document.getElementById('selEstado').value;
         var obs=document.getElementById('txtObservaciones').value.trim();
@@ -7146,11 +7220,12 @@ function generarResumenYGuardar() {
         var conf='Seguimiento '+numSeg+' | Total contactos: '+intentos.length+' ['+intentos.join(', ')+']. Resultado final: '+estado+'. Motivo / Conclusión: '+obs;
 
         var btn=document.getElementById('btnGuardar');
+        ui5EstadoGuardado(true);
         btn.disabled=true;
         btn.innerText='Guardando...';
 
         var d={
-          documento:document.getElementById('lblDocumento').innerText,
+          documento:String(window.estudianteActual.documento),
           nombre:document.getElementById('lblNombre').innerText,
           programa:document.getElementById('lblPrograma').innerText,
           responsable:document.getElementById('lblResponsable').innerText.split(' - ')[0].trim(),
@@ -7171,7 +7246,9 @@ function generarResumenYGuardar() {
         actualizarFlujoGestion(4);
 
         crmServidor().withSuccessHandler(function(respuesta){
-          aplicarGuardadoGestionLocal_(respuesta,d);
+          ui5EstadoGuardado(false);
+          if(!respuesta||respuesta.exito!==true){btn.disabled=false;btn.innerText='Guardar Gestión';actualizarFlujoGestion(3);mostrarToast('No se recibió la confirmación del guardado. Tu formulario se conserva; verifica el historial antes de reintentar.','danger');return;}
+          aplicarGuardadoGestionLocal_(respuesta,d);ui6RegistrarConfirmacion(d,respuesta);
 
           btn.disabled=false;
           btn.innerText='Guardar Gestión';
@@ -7218,6 +7295,7 @@ function generarResumenYGuardar() {
             },180);
           }
         }).withFailureHandler(function(e){
+          ui5EstadoGuardado(false);
           mostrarToast('❌ Error: '+e.message,'danger');
           btn.disabled=false;
           btn.innerText='Guardar Gestión';
@@ -7910,7 +7988,7 @@ document.getElementById('modalAmpliarImagen').addEventListener('hidden.bs.modal'
 </div>
 </div>
 </div>
-</div><div class="modal fade" id="modalRegistroGestion" tabindex="-1">
+</div><div class="modal fade" id="modalRegistroGestion" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
 <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
 <div class="modal-content border-0 shadow-lg">
 <div class="modal-header">
@@ -7918,7 +7996,7 @@ document.getElementById('modalAmpliarImagen').addEventListener('hidden.bs.modal'
 <h5 class="modal-title fw-bold mb-1">Registrar gestión</h5>
 <div class="small text-muted"><strong id="modalRegistroGestionNombre">-</strong> · Documento <span id="modalRegistroGestionDocumento">-</span></div>
 </div>
-<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+<button class="btn-close" onclick="cancelarRegistroGestionSinGuardar()" aria-label="Cancelar registro" type="button"></button>
 </div><div class="registro-modal-actions" id="barraAccionesRegistroGestion"><div class="registro-top-actions" id="accionesRegistroGestionCompactas">
 <button class="btn btn-sm btn-outline-secondary" onclick="volverACanalesDesdeRegistro()" type="button">← Volver a canales</button>
 <button class="btn btn-sm btn-outline-danger" onclick="cancelarRegistroGestionSinGuardar()" type="button">Cancelar registro</button>
@@ -8051,6 +8129,7 @@ function pintarPeriodosCrm(res){
   selector.value=periodoCrmActual;selector.disabled=false;
 }
 function cambiarPeriodoCrm(){
+ if(!ui5AutorizarSalida()){ui5RestaurarSelector('crmPeriodoSelector',periodoCrmActual);return;}
  ui4LimpiarGestion();ui4CerrarHistorial();
   if(!crmPeriodosListos)return;
   if(incorporacionCrmEnCurso){document.getElementById('crmPeriodoSelector').value=periodoCrmActual;return;}
@@ -8122,9 +8201,10 @@ function crearPeriodoCrmUI(){
   }).withFailureHandler(function(e){document.getElementById('crmCrearPeriodo').disabled=false;errorCargaCrm(e);}).crearPeriodoCRM(codigo,codigo);
 }
 function mostrarHistorialPeriodosCrm(datos){
+ 
   var cont=document.getElementById('crmHistorialPeriodosContenido');cont.replaceChildren();
   document.getElementById('crmHistorialPeriodos').hidden=false;
-  var c=datos.contactoCrm;if(!c)return;
+  var c=datos.contactoCrm;if(!c){cont.textContent='No hay antecedentes por periodo disponibles para este estudiante.';return;}
   var aviso=document.createElement('p');aviso.className=c.bloqueado?'alert alert-warning py-2':'small text-muted';
   aviso.textContent='Condición de contacto: '+c.condicion+(c.bloqueado?'. No iniciar campañas o contactos hasta revisar este antecedente.':'');cont.appendChild(aviso);
   var ultimo=document.createElement('p');ultimo.className='small fw-bold';ultimo.textContent=c.ultimoRegistro?'Último registro: '+c.ultimoRegistro.periodo+' · '+c.ultimoRegistro.resultado+(c.ultimoRegistro.fecha?' · '+c.ultimoRegistro.fecha:''):'Sin resultados anteriores registrados. Nuevo en el sistema o pendiente de primera gestión.';cont.appendChild(ultimo);
@@ -8132,7 +8212,7 @@ function mostrarHistorialPeriodosCrm(datos){
 }
 
 var paginaDashboardCrm=0,clavePaginaDashboardCrm='',versionEdicionHistorialCrm='',revisionResultadoRapidoCrm='',paginaRevisionCrm=0;
-function pintarPaginaDashboardCrm(res){paginaDashboardCrm=res.pagina;document.getElementById('crmPaginaAnterior').disabled=res.pagina===0;document.getElementById('crmPaginaSiguiente').disabled=res.pagina+1>=res.totalPaginas;document.getElementById('crmPaginaTexto').textContent='Página '+(res.pagina+1)+' de '+res.totalPaginas+' · 50 por página';}
+function pintarPaginaDashboardCrm(res){paginaDashboardCrm=res.pagina;document.getElementById('crmPaginaAnterior').disabled=res.pagina===0;document.getElementById('crmPaginaSiguiente').disabled=res.pagina+1>=res.totalPaginas;document.getElementById('crmPaginaTexto').textContent='Página '+(res.pagina+1)+' de '+res.totalPaginas+' · 50 por página';ui9ActualizarPaginacion(res);}
 function moverPaginaDashboardCrm(delta){paginaDashboardCrm=Math.max(0,paginaDashboardCrm+delta);cargarDashboard();}
 function pintarRevisionCargaCrm(){
  var res=revisionCargaCrm;if(!res)return;var cont=document.getElementById('crmRevisionCarga');cont.replaceChildren();
@@ -8166,11 +8246,12 @@ function cargarOperadorCrm(){
   // El token debe corresponder al nombre activo en esta sesión, nunca a otro guardado en la cuenta.
   var activo=operadorGestionCrm&&operadorGestionCrm.operador;
   if(activo&&(!perfil.operador||perfil.operador.id!==activo.id)){operadorGestionCrm=null;}
-  pintarOperadorCrm(perfil,false);
+  pintarOperadorCrm(perfil,true);
   if(operadorGestionCrm)vincularListadoOperadorCrm(true);
  }).withFailureHandler(function(e){if(version!==versionOperadorCrm)return;select.disabled=false;document.getElementById('crmOperadorEstado').textContent='No se pudo cargar la lista de nombres: '+(e.message||String(e));}).obtenerOperadorGestionCRM();
 }
 function guardarOperadorCrm(){
+ if(ui5GuardandoGestion){ui5RestaurarSelector('crmOperadorSelector',operadorGestionCrm&&operadorGestionCrm.operador?operadorGestionCrm.operador.id:'');mostrarToast('Espera la confirmación del guardado antes de cambiar tu nombre.','info');return;}
  var select=document.getElementById('crmOperadorSelector'),id=select.value,antes=operadorGestionCrm;if(!id)return;select.disabled=true;var version=++versionOperadorCrm;
  document.getElementById('crmOperadorEstado').textContent='Actualizando tu nombre y listado…';
  crmServidor().withSuccessHandler(function(perfil){if(version!==versionOperadorCrm)return;pintarOperadorCrm(perfil,true);vincularListadoOperadorCrm(true);}).withFailureHandler(function(e){if(version!==versionOperadorCrm)return;select.disabled=false;select.value=antes&&antes.operador?antes.operador.id:'';document.getElementById('crmOperadorEstado').textContent=e.message||String(e);}).guardarOperadorGestionCRM(id);
@@ -8248,6 +8329,7 @@ function ui2ActualizarMiniPorcentajes(){
 </script>
 <div class="modal fade" id="ui4HistorialModal" tabindex="-1" aria-hidden="true" aria-labelledby="ui4HistorialTitulo"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><h5 class="modal-title" id="ui4HistorialTitulo">Historial completo · todos los periodos</h5><p class="small mb-0" id="ui4HistorialNombre"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar historial"></button></div><div class="modal-body" id="ui4HistorialContenido"></div><div class="modal-footer d-flex gap-2" id="ui4HistorialPaginacion"></div></div></div></div><script>var ui4ConsultaVersion=0,ui4HistorialVersion=0,ui4HistorialDocumento='',ui4ReporteVersion=0;
 function ui4LimpiarGestion(){
+ if(ui5GuardandoGestion)return;ui7AutoClave='';
  ++ui4ConsultaVersion;++versionBusquedaGestion;clearTimeout(timerBusquedaGestion);
  limpiarGestionAlSalir_();
  ['crmHistorialPeriodosContenido','historialContenido','listaHistorial'].forEach(function(id){var e=document.getElementById(id);if(e)e.replaceChildren();});
@@ -8256,7 +8338,7 @@ function ui4LimpiarGestion(){
  var b=document.getElementById('btnBuscarEstudiante');if(b){b.disabled=false;b.textContent='Buscar';}
  ['txtObservaciones','txtMensajeWA','txtMensajeCorreo','txtAsuntoCorreo'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
  ['modalHistorial','modalEditarHistorial','modalEditarContactoCrm','modalDetallesSeg','modalResultadoRapido'].forEach(function(id){var e=document.getElementById(id);if(e&&typeof bootstrap!=='undefined'){var modal=bootstrap.Modal.getInstance(e);if(modal)modal.hide();}});
- actualizarFlujoGestion(1);cerrarMenuAccionesDashboard(false);
+ actualizarFlujoGestion(1);cerrarMenuAccionesDashboard(false);ui6ActualizarRecorrido();
 }
 function ui4VerHistorialActual(){if(window.estudianteActual)verHistorialDesdeDashboard(window.estudianteActual.documento);}
 function ui4CerrarHistorial(){++ui4HistorialVersion;ui4HistorialDocumento='';var m=document.getElementById('ui4HistorialModal');if(m&&typeof bootstrap!=='undefined'){var i=bootstrap.Modal.getInstance(m);if(i)i.hide();}}
@@ -8278,7 +8360,7 @@ document.addEventListener('DOMContentLoaded',function(){
  ['crmOperadorSelector','crmPeriodoSelector'].forEach(function(id){var e=document.getElementById(id);e.title=id==='crmOperadorSelector'?'Despliega la lista y selecciona quién realiza la gestión':'Despliega la lista para cambiar el periodo académico';function invitar(){e.classList.remove('ui4-invitar');void e.offsetWidth;e.classList.add('ui4-invitar');setTimeout(function(){e.classList.remove('ui4-invitar');},3000);}invitar();new MutationObserver(function(){if(!e.disabled)invitar();}).observe(e,{attributes:true,attributeFilter:['disabled']});});
  document.getElementById('ui4HistorialModal').addEventListener('hidden.bs.modal',function(){++ui4HistorialVersion;ui4HistorialDocumento='';document.getElementById('ui4HistorialContenido').replaceChildren();});
 });
-document.addEventListener('visibilitychange',function(){if(document.hidden){if(document.getElementById('vistaGestion').style.display==='block')ui4LimpiarGestion();ui4CerrarHistorial();}});
+// Cambiar de pestaña, abrir el correo o adjuntar un archivo conserva la gestión.
 </script><script>// Se selecciona una opción real del listado; nunca se fabrican filtros por ID.
 function vincularListadoOperadorCrm(recargar){
  var perfil=operadorGestionCrm&&operadorGestionCrm.operador;if(!perfil)return;
@@ -8296,9 +8378,93 @@ function vincularListadoOperadorCrm(recargar){
   select.value=valor;
  });
  var aviso=document.getElementById('crmFiltroOperadorAviso');if(aviso)aviso.textContent=encontrado?'':'Tu nombre no tiene una asignación coincidente en este periodo. Se muestran todos los estudiantes; puedes elegir otro responsable en el filtro.';
- if(recargar===true){ui4LimpiarGestion();paginaDashboardCrm=0;cargarDashboard();cargarListaGestion(true);}
+ if(recargar===true){paginaDashboardCrm=0;cargarDashboard();cargarListaGestion(true);ui6CargarUltimoRegistro();}
  else if(cambioGestion)cargarListaGestion(true);
 }
 document.addEventListener('DOMContentLoaded',function(){['selRespDashboard','selRespGestion'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',function(){e.crmVinculoAutomatico=false;var aviso=document.getElementById('crmFiltroOperadorAviso');if(aviso)aviso.textContent='';});});});
+</script><script>var ui5GuardandoGestion=false;
+function ui5HayBorrador(){return !!(window.estudianteActual&&(canalActual||base64Evidencia||String(document.getElementById('txtObservaciones').value||'').trim()||document.getElementById('modalRegistroGestion').classList.contains('show')));}
+function ui5AutorizarSalida(){if(ui5GuardandoGestion){mostrarToast('La gestión se está guardando. Espera la confirmación.','info');return false;}return !ui5HayBorrador()||confirm('Hay una gestión sin guardar. ¿Deseas descartarla y continuar?');}
+function ui5RestaurarSelector(id,valor){var e=document.getElementById(id);if(e)e.value=valor===undefined?(e.crmValorAnterior||'Todos'):valor;}
+document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches('#selRespGestion,#crmOperadorSelector'))e.target.crmValorAnterior=e.target.value;});
+document.addEventListener('DOMContentLoaded',function(){
+ var modal=document.getElementById('modalRegistroGestion');
+ modal.addEventListener('hide.bs.modal',function(e){if(ui5GuardandoGestion)e.preventDefault();});
+ document.querySelectorAll('#modalRegistroGestion input,#modalRegistroGestion select,#modalRegistroGestion textarea').forEach(function(e){e.addEventListener('beforeinput',function(ev){if(ui5GuardandoGestion)ev.preventDefault();});});
+});
+window.addEventListener('beforeunload',function(e){if(ui5GuardandoGestion||ui5HayBorrador()){e.preventDefault();e.returnValue='';}});
+function ui5EstadoGuardado(activo){
+ ui5GuardandoGestion=activo;
+ document.querySelectorAll('#modalRegistroGestion button,#modalRegistroGestion input,#modalRegistroGestion select,#modalRegistroGestion textarea').forEach(function(e){if(activo){e.ui5DisabledAnterior=e.disabled;e.disabled=true;}else if(e.ui5DisabledAnterior!==undefined){e.disabled=e.ui5DisabledAnterior;delete e.ui5DisabledAnterior;}});
+ if(typeof ui6ActualizarRecorrido==='function')ui6ActualizarRecorrido();
+}
+</script><script>var ui6UltimoRegistro=null,ui6UltimoVersion=0;
+function ui6CargarUltimoRegistro(){
+ ui7UltimoCargando=true;var version=++ui6UltimoVersion,actor=operadorGestionCrm&&operadorGestionCrm.operador;
+ ui6UltimoRegistro=null;if(!actor)ui7UltimoCargando=false;ui6ActualizarRecorrido();if(!actor)return;
+ crmServidor().withSuccessHandler(function(r){if(version!==ui6UltimoVersion)return;ui7UltimoCargando=false;ui6UltimoRegistro=r&&r.ultimo||null;ui6ActualizarRecorrido();}).withFailureHandler(function(e){if(version!==ui6UltimoVersion)return;ui7UltimoCargando=false;ui6ActualizarRecorrido();document.getElementById('ui6UltimoRegistro').textContent='No se pudo consultar el último registro.';}).obtenerUltimaGestionOperadorCRM(actor.id);
+}
+function ui6OpcionesRevision(){return Array.from(document.getElementById('selEstudianteGestion').options).filter(function(o){return o.value;});}
+function ui6ActualizarRecorrido(){
+ ui8ActualizarRetomar();
+ var opciones=ui6OpcionesRevision(),doc=window.estudianteActual&&String(window.estudianteActual.documento)||'',indice=ui7PrepararSeleccion(opciones);
+ document.getElementById('ui6RevisionPosicion').textContent=indice>=0?(indice+1)+' de '+opciones.length+' estudiantes':opciones.length+' estudiantes';
+ document.getElementById('ui6Anterior').disabled=ui5GuardandoGestion||indice<=0;
+ document.getElementById('ui6Siguiente').disabled=ui5GuardandoGestion||!opciones.length||indice===opciones.length-1;
+ document.getElementById('ui6Continuar').disabled=ui5GuardandoGestion||!opciones.length||!ui6UltimoRegistro;
+ var cont=document.getElementById('ui6UltimoRegistro');cont.replaceChildren();var fuerte=document.createElement('strong');fuerte.textContent='Último: ';cont.appendChild(fuerte);
+ cont.appendChild(document.createTextNode(ui6UltimoRegistro?(ui6UltimoRegistro.nombre+' · '+ui6UltimoRegistro.documento+' · '+ui6UltimoRegistro.resultado+' · '+ui6UltimoRegistro.fecha):(opciones.length?'Sin seguimientos · primer estudiante seleccionado.':'Sin estudiantes en este filtro.')));cont.title=cont.textContent;
+}
+function ui6MoverRevision(delta,continuar){
+ if(ui5GuardandoGestion)return;var opciones=ui6OpcionesRevision();if(!opciones.length)return;
+ var doc=continuar&&ui6UltimoRegistro?ui6UltimoRegistro.documento:window.estudianteActual&&String(window.estudianteActual.documento)||'';
+ var indice=opciones.findIndex(function(o){return o.value===doc;});
+ if(continuar&&indice<0){mostrarToast('El último registro no está en este listado. Revisa el filtro de responsable antes de continuar.','info');return;}
+ var destino=indice<0?0:indice+delta;if(destino<0||destino>=opciones.length){mostrarToast('Has llegado al final del listado.','info');return;}
+ ejecutarBusquedaPorValor(opciones[destino].value,false);
+}
+function ui6RegistrarConfirmacion(datos,respuesta){
+ ui7UltimoCargando=false;
+ ++ui6UltimoVersion;var actor=operadorGestionCrm&&operadorGestionCrm.operador;
+ ui6UltimoRegistro={documento:String(datos.documento),nombre:datos.nombre,resultado:datos.resultado,fecha:new Date().toLocaleString('es-CO'),responsable:actor?actor.nombre:'',periodo:periodoCrmActual};ui6ActualizarRecorrido();
+}
+document.addEventListener('DOMContentLoaded',function(){
+ var historial=document.getElementById('crmHistorialPeriodos'),panel=document.getElementById('panelEstudiante');panel.appendChild(historial);
+ new MutationObserver(ui6ActualizarRecorrido).observe(document.getElementById('selEstudianteGestion'),{childList:true});var barra=document.getElementById('ui6RevisionBarra');document.getElementById('selEstudianteGestion').closest('.row').after(barra);document.getElementById('ui6Continuar').hidden=true;document.getElementById('selEstudianteGestion').title='Azul: estudiante seleccionado. Verde y ✓: último seguimiento guardado.';ui6ActualizarRecorrido();
+});
+</script><script>var ui7UltimoCargando=false,ui7AutoClave='';
+function ui7AbrirSeleccionado(){var select=document.getElementById('selEstudianteGestion');if(select.value)ejecutarBusquedaPorValor(select.value,false);}
+function ui7PrepararSeleccion(opciones){
+ var select=document.getElementById('selEstudianteGestion'),actual=window.estudianteActual&&String(window.estudianteActual.documento)||'',ultimo=ui6UltimoRegistro&&String(ui6UltimoRegistro.documento)||'';
+ opciones.forEach(function(o){if(o.ui7TextoBase===undefined)o.ui7TextoBase=o.textContent;var esUltimo=o.value===ultimo;o.textContent=(esUltimo?'✓ Último seguimiento · ':'')+o.ui7TextoBase;o.classList.toggle('ui7-opcion-ultimo',esUltimo);o.style.backgroundColor=esUltimo?'#dcf3e3':'';o.style.color=esUltimo?'#195735':'';});
+ var elegida=opciones.find(function(o){return o.value===actual;});
+ if(!actual)elegida=opciones.find(function(o){return o.value===ultimo;})||opciones[0];
+ if(elegida)select.value=elegida.value;
+ select.classList.toggle('ui7-seleccion-activa',!!select.value);select.classList.toggle('ui7-seleccion-ultimo',!!ultimo&&select.value===ultimo);
+ var posicion=opciones.findIndex(function(o){return o.value===select.value;});
+ if(!actual&&select.value&&!ui7UltimoCargando&&!ui5GuardandoGestion&&document.getElementById('vistaGestion').style.display==='block'){
+  var doc=select.value,clave=periodoCrmActual+'|'+document.getElementById('selRespGestion').value+'|'+doc;
+  if(ui7AutoClave!==clave)setTimeout(function(){if(!window.estudianteActual&&!ui7UltimoCargando&&!ui5GuardandoGestion&&select.value===doc&&document.getElementById('vistaGestion').style.display==='block'&&ui7AutoClave!==clave){ui7AutoClave=clave;ejecutarBusquedaPorValor(doc,false);}},0);
+ }
+ return posicion;
+}
+</script><script>function ui8RetomarUltimo(){
+ if(ui5GuardandoGestion)return;
+ var opciones=ui6OpcionesRevision(),doc=ui6UltimoRegistro&&String(ui6UltimoRegistro.documento);
+ if(!doc&&opciones.length)doc=opciones[0].value;
+ if(!doc)return;
+ if(!opciones.some(function(o){return o.value===doc;})){mostrarToast('El último estudiante registrado no aparece con este filtro. Cambia el responsable para consultarlo.','info');return;}
+ ejecutarBusquedaPorValor(doc,false);
+}
+function ui8ActualizarRetomar(){var b=document.getElementById('ui8RetomarUltimo');if(!b)return;b.disabled=ui5GuardandoGestion||ui7UltimoCargando||!ui6OpcionesRevision().length;b.textContent=ui6UltimoRegistro?'Retomar último':'Ir al primero';b.title=ui6UltimoRegistro?'Abrir el último estudiante con seguimiento guardado en este periodo':'Abrir el primer estudiante del listado';}
+document.addEventListener('DOMContentLoaded',ui8ActualizarRetomar);
+</script><script>function ui9ActualizarVista(vista){document.body.classList.toggle('ui9-en-gestion',vista==='gestion');}
+function ui9ActualizarPaginacion(res){
+ var total=Number(res.totalFiltrado)||0,pagina=Number(res.pagina)||0,cantidad=(res.lista||[]).length,inicio=total&&cantidad?pagina*50+1:0,fin=total&&cantidad?Math.min(total,pagina*50+cantidad):0;
+ var cantidadEl=document.getElementById('ui9CantidadEstudiantes');cantidadEl.textContent=total?(inicio+'–'+fin+' de '+total.toLocaleString('es-CO')+' estudiantes'):'0 estudiantes en este filtro';cantidadEl.dataset.total=String(total);
+ var barra=document.getElementById('ui9Paginacion'),clave=periodoCrmActual+'|'+document.getElementById('selRespDashboard').value+'|'+document.getElementById('selFiltroDashboard').value+'|'+pagina+'|'+total;
+ if(barra.dataset.clave!==clave){barra.dataset.clave=clave;barra.classList.remove('ui9-resaltar');void barra.offsetWidth;barra.classList.add('ui9-resaltar');}
+}
+document.addEventListener('DOMContentLoaded',function(){ui9ActualizarVista(document.getElementById('vistaGestion').style.display==='block'?'gestion':'dashboard');});
 </script></body>
 </html>

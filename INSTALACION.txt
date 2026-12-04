@@ -1,14 +1,17 @@
-ACTUALIZACIÓN DE SELECTORES, HISTORIAL Y REPORTES
+CRM DE SEGUIMIENTO ACADÉMICO
 
-1. En Apps Script, reemplaza todo Código.gs con Codigo-historial-reportes.gs.txt.
-2. Reemplaza todo Index.html con Index-historial-reportes.html.txt.
-3. Guarda ambos archivos. Para reflejarlo en el enlace /exec publicado, edita la implementación existente y selecciona una versión nueva. Después vuelve a abrir el formulario.
+Instalación de esta actualización
+1. Reemplaza completos Código.gs e Index.html en tu proyecto de Apps Script con los archivos de este repositorio.
+2. Guarda los cambios. Para actualizar el enlace publicado /exec, edita la implementación existente y selecciona una versión nueva.
+3. Vuelve a abrir el formulario. No requiere borrar hojas ni ejecutar nuevamente las migraciones.
 
-No requiere migraciones nuevas, borrar hojas ni ejecutar la integración nuevamente.
+Funcionamiento
+El nombre elegido se guarda por cuenta de Google y se recupera al abrir el formulario. Se aplica como filtro inicial en Resumen y Gestionar; el filtro puede cambiarse manualmente.
+Resumen muestra el total de estudiantes y su paginación con animaciones breves y flechas visibles en los filtros. La búsqueda superior se oculta solamente en Gestionar. El botón de recarga es opcional: los filtros se aplican automáticamente.
+En Gestionar se selecciona el último estudiante registrado por el operador en el periodo; si no hay seguimientos, se selecciona el primero. La marca verde y el símbolo ✓ identifican el último seguimiento. Retomar último abre su ficha. Anterior y Siguiente recorren el listado sin guardar ni contactar automáticamente.
+Los antecedentes por periodo se muestran al final de la ficha, sin desplegable; desde allí se puede consultar el historial completo.
+El formulario conserva al estudiante y el borrador al abrir otra pestaña, WhatsApp o correo. Durante el guardado se bloquea el doble envío. Ante un error, se conserva el formulario. Solo se cierra tras confirmación de éxito o una cancelación explícita.
+Registrar correo masivo está disponible en Herramientas, con plantillas, selección de responsables y estados, listas de correo 1 y correo 2 sin duplicados, evidencias y registro. No se muestra como opción dentro de Gestionar.
 
-Realiza la gestión y Periodo académico presentan un selector visible, con animación breve al cargar. La animación respeta la preferencia de reducir movimiento.
-Gestionar comienza limpio; al salir de sección o cambiar de pestaña se descarta el borrador sin guardarlo. Los registros previamente guardados se conservan.
-Acciones → Ver historial consulta todos los periodos en páginas de 25 seguimientos. Abre cada registro para consultar los campos y evidencias, con sus autores originales. Los registros antiguos se muestran tal como fueron guardados.
-Reportes incluye barras de estudiantes únicos por escuela y programa, según periodo y responsable seleccionados.
-
-Validación: sintaxis, historial entre periodos, evidencias, paginación, conteos sin duplicados, filtros y pruebas de interacción locales. No se ha modificado ni probado la implementación publicada en Google.
+Verificación
+Sintaxis y pruebas locales de paginación, filtros, historial, último registro, navegación, correos y conservación del formulario. Guardar estos archivos en GitHub no publica cambios en Apps Script.
