@@ -555,7 +555,8 @@ function obtenerDashboardYFiltro(tipoFiltro, responsableFiltro) {
 }
 
 // Lista ligera para el selector de Gestión. Evita recalcular todo el dashboard.
-function obtenerListaGestionRapida(responsableFiltro) {
+function obtenerListaGestionRapida(responsableFiltro,filtroEstado) {
+  if(filtroEstado&&filtroEstado!=='Todos')return {lista:obtenerDashboardYFiltro(filtroEstado,responsableFiltro).lista||[]};
   var cache=CacheService.getScriptCache();
   var key='gestion_lista_'+cacheDashboardKey_('gestion',responsableFiltro)+'_'+versionCacheLecturas_();
   var cached=cache.get(key);
@@ -919,51 +920,7 @@ function editarRegistroHistorial(idSeguimiento, nuevoResultado, nuevasObservacio
   }
 }
 
-function eliminarRegistroHistorial(idSeguimiento) {
-  if(!CRM_LOCK_HELD_)throw new Error('Vuelve a abrir el panel actualizado antes de guardar.');
-  idSeguimiento=String(idSeguimiento || '').trim();
-  if(!idSeguimiento) throw new Error('No se recibió el seguimiento a eliminar.');
 
-  var lock=crmBloqueo_();
-  lock.waitLock(30000);
-  try {
-    var ss=SpreadsheetApp.getActiveSpreadsheet();
-    var shS=hojaCrm_(ss,'SEGUIMIENTOS');
-    var shE=hojaCrm_(ss,'EVIDENCIAS');
-    if(!shS) throw new Error("No se encontró la hoja SEGUIMIENTOS.");
-
-    var data=shS.getDataRange().getValues();
-    var fila=-1,documento='';
-    for(var i=1;i<data.length;i++){
-      if(String(data[i][0] || '').trim()===idSeguimiento){
-        fila=i+1;
-        documento=String(data[i][4] || '').trim();
-        break;
-      }
-    }
-    if(fila<0) throw new Error('Registro no encontrado.');
-
-    // Elimina primero las referencias de evidencia asociadas al seguimiento.
-    if(shE && shE.getLastRow()>1){
-      var evi=shE.getDataRange().getValues();
-      for(var e=evi.length-1;e>=1;e--){
-        if(String(evi[e][1] || '').trim()===idSeguimiento){
-          shE.deleteRow(e+1);
-        }
-      }
-    }
-
-    shS.deleteRow(fila);
-    sincronizarEstudianteDesdeSeguimientos_(documento);
-    SpreadsheetApp.flush();
-
-    return {exito:true,documento:documento};
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-// --- ACCIONES PENDIENTES ---
 function obtenerAccionesPendientes(documento) {
   var sheet = hojaCrm_(SpreadsheetApp.getActiveSpreadsheet(),'ACCIONES_PENDIENTES');
   if (!sheet) return [];
@@ -2923,10 +2880,11 @@ function obtenerHistorialIntegralCRM(documento,pagina){
  var filas=tabla.records.filter(function(r){return !r.deleted&&crmDocumento_(r.values[4])===doc;});
  filas.sort(function(a,b){var x=String(a.values[26]||''),y=String(b.values[26]||'');return y.localeCompare(x,undefined,{numeric:true})||b.physical-a.physical;});
  pagina=Math.max(0,Math.min(Math.floor(Number(pagina)||0),Math.max(0,Math.ceil(filas.length/size)-1)));
+ var estados=Object.create(null);crmLeerPeriodos_().forEach(function(p){estados[String(p[0])]=p[2];});
  var selected=filas.slice(pagina*size,(pagina+1)*size),ids=Object.create(null);selected.forEach(function(r){ids[String(r.values[0])]=true;});
  var evidencias=Object.create(null);evi.records.forEach(function(r){if(r.deleted||crmDocumento_(r.values[2])!==doc||!ids[String(r.values[1])])return;(evidencias[String(r.values[1])]||(evidencias[String(r.values[1])]=[])).push(r.values);});
  var m=crmIndiceMaestro_()[doc];
- return {documento:doc,nombre:m?m.values[1]:doc,total:filas.length,pagina:pagina,totalPaginas:Math.max(1,Math.ceil(filas.length/size)),cabeceras:tabla.headers,cabecerasEvidencias:evi.headers,registros:selected.map(function(r){return {valores:r.values,evidencias:evidencias[String(r.values[0])]||[]};})};
+ return {archivosPendientes:crmPendientesArchivos_(),documento:doc,nombre:m?m.values[1]:doc,total:filas.length,pagina:pagina,totalPaginas:Math.max(1,Math.ceil(filas.length/size)),cabeceras:tabla.headers,cabecerasEvidencias:evi.headers,registros:selected.map(function(r){return {versionCrm:crmHuella_(r.values),puedeEliminar:estados[String(r.values[26])]==='Abierto'&&crmFichaPeriodo_()[2]==='Abierto',valores:r.values,evidencias:evidencias[String(r.values[0])]||[]};})};
 }
 function obtenerDistribucionAcademicaCRM(responsable){
  var lista=obtenerDashboardYFiltro('Todos',responsable||'Todos').lista||[],maestro=crmIndiceMaestro_(),escuelas=Object.create(null),programas=Object.create(null),vistos=Object.create(null);
@@ -2941,6 +2899,78 @@ function obtenerUltimaGestionOperadorCRM(idEsperado){
  crmTabla_('SEGUIMIENTOS').records.forEach(function(r,i){var v=r.values;if(r.deleted||String(v[26])!==String(CRM_PERIODO_||CRM_BASE_)||normalizarNombreResponsable_(v[7])!==nombre)return;var t=marcaTiempoSeguimiento_(v,i);if(t>=marca){marca=t;ultimo=v;}});
  if(!ultimo)return {ultimo:null};var doc=crmDocumento_(ultimo[4]),m=crmIndiceMaestro_()[doc];
  return {ultimo:{documento:doc,nombre:m?m.values[1]:String(ultimo[5]||doc),resultado:String(ultimo[15]||''),fecha:ultimo[1] instanceof Date?Utilities.formatDate(ultimo[1],Session.getScriptTimeZone(),'dd/MM/yyyy'):String(ultimo[1]||''),hora:String(ultimo[2]||''),responsable:actor.nombre,periodo:CRM_PERIODO_||CRM_BASE_,idSeg:String(ultimo[0]||'')}};
+}
+
+// Eliminación transaccional de un seguimiento; conserva la ficha y los registros ajenos.
+function crmVersionSeguimientoGlobal_(id){
+ var filas=crmTabla_('SEGUIMIENTOS').records.filter(function(r){return !r.deleted&&String(r.values[0])===String(id);});
+ if(filas.length>1)throw new Error('El identificador del seguimiento está repetido. Revisa los datos antes de eliminar.');
+ return filas.length?crmHuella_(filas[0].values):'';
+}
+function crmMarcarEliminado_(r){r.deleted=true;r.dirty=true;}
+function crmColaArchivos_(ids){
+ var props=PropertiesService.getScriptProperties(),prev=JSON.parse(props.getProperty('CRM_ARCHIVOS_ELIMINAR')||'[]');
+ ids.forEach(function(id){if(id&&prev.indexOf(id)<0)prev.push(id);});var texto=JSON.stringify(prev);
+ if(texto.length>8000)throw new Error('Hay demasiados archivos pendientes de retirar. Reintenta primero la limpieza de evidencias.');
+ if(prev.length)props.setProperty('CRM_ARCHIVOS_ELIMINAR',texto);
+}
+function crmArchivosReferenciados_(){
+ var usados=Object.create(null);function url(v){var re=/\/file\/d\/([\w-]+)|[?&]id=([\w-]+)/g,m;while((m=re.exec(String(v||''))))usados[m[1]||m[2]]=true;}
+ crmTabla_('EVIDENCIAS').records.forEach(function(r){if(r.deleted)return;var v=r.values;if(v[8])usados[String(v[8]).trim()]=true;url(v[9]);});
+ crmTabla_('SEGUIMIENTOS').records.forEach(function(r){if(!r.deleted)r.values.forEach(function(v){if(typeof v==='string')url(v);});});
+ crmTabla_('LOTES_CONTACTO').records.forEach(function(r){if(!r.deleted)r.values.forEach(function(v){if(typeof v==='string')url(v);});});return usados;
+}
+function crmLimpiarArchivosEliminados_(){
+ var props=PropertiesService.getScriptProperties(),cola=JSON.parse(props.getProperty('CRM_ARCHIVOS_ELIMINAR')||'[]');
+ var resultado={enPapelera:0,compartidosConservados:0,pendientes:0,avisos:[]};if(!cola.length)return resultado;
+ var usados=crmArchivosReferenciados_(),pendientes=[],inicio=Date.now();
+ cola.forEach(function(id,i){if(usados[id]){resultado.compartidosConservados++;return;}if(i>=20||Date.now()-inicio>4000){pendientes.push(id);return;}
+  try{var archivo=DriveApp.getFileById(id);if(!archivo.isTrashed())archivo.setTrashed(true);resultado.enPapelera++;}
+  catch(e){pendientes.push(id);resultado.avisos.push('No se pudo retirar de Drive el archivo '+id+'. Revisa los permisos o reintenta la limpieza.');}
+ });
+ if(pendientes.length)props.setProperty('CRM_ARCHIVOS_ELIMINAR',JSON.stringify(pendientes));else props.deleteProperty('CRM_ARCHIVOS_ELIMINAR');resultado.pendientes=pendientes.length;return resultado;
+}
+function eliminarEvidenciasPendientesCRM(){if(!CRM_LOCK_HELD_)throw new Error('Vuelve a abrir el formulario actualizado.');return {exito:true};}
+function eliminarRegistroHistorial(idSeguimiento,version,periodoRegistro){
+ if(!CRM_LOCK_HELD_)throw new Error('Vuelve a abrir el panel actualizado antes de eliminar.');
+ idSeguimiento=String(idSeguimiento||'').trim();if(!idSeguimiento)throw new Error('No se recibió el seguimiento a eliminar.');
+ var tabla=crmTabla_('SEGUIMIENTOS'),registro=tabla.records.find(function(r){return !r.deleted&&String(r.values[0])===idSeguimiento;});
+ if(!registro)throw new Error('El seguimiento ya no existe. Actualiza el historial.');
+ if(!version||crmVersionSeguimientoGlobal_(idSeguimiento)!==version)throw new Error('Este seguimiento cambió en otra ventana. Actualiza el historial antes de eliminar.');
+ var v=registro.values,doc=crmDocumento_(v[4]),periodo=String(v[26]||''),numero=String(v[8]||'');
+ if(periodoRegistro&&String(periodoRegistro)!==periodo)throw new Error('El periodo del seguimiento no coincide. Actualiza el historial.');
+ var ficha=crmLeerPeriodos_().find(function(p){return String(p[0])===periodo;});if(!ficha||ficha[2]!=='Abierto')throw new Error('El periodo del seguimiento está cerrado y solo permite consultas.');
+ var asignacion=crmIndiceAsignacion_()[periodo+'|'+doc];if(!asignacion||!crmIndiceMaestro_()[doc])throw new Error('Falta la ficha o la asignación del estudiante. No se eliminó el seguimiento.');
+ if(['1','2','3'].indexOf(numero)<0)throw new Error('El número de seguimiento no es válido. No se eliminó el registro.');
+ var evidencias=crmTabla_('EVIDENCIAS'),acciones=crmTabla_('ACCIONES_PENDIENTES'),lotes=crmTabla_('LOTES_CONTACTO'),restricciones=crmTabla_('RESTRICCIONES_CONTACTO'),archivos=[];
+ function archivo(id){id=String(id||'').trim();if(id&&archivos.indexOf(id)<0)archivos.push(id);}
+ archivo(idArchivoEvidencia_(v[9]));var eBorrar=evidencias.records.filter(function(r){return !r.deleted&&String(r.values[1])===idSeguimiento&&crmDocumento_(r.values[2])===doc;});
+ eBorrar.forEach(function(r){archivo(r.values[8]||idArchivoEvidencia_(r.values[9]));});crmColaArchivos_(archivos);
+ eBorrar.forEach(crmMarcarEliminado_);var aBorrar=acciones.records.filter(function(r){return !r.deleted&&String(r.values[2])===idSeguimiento&&crmDocumento_(r.values[1])===doc;});aBorrar.forEach(crmMarcarEliminado_);crmMarcarEliminado_(registro);
+ var restantes=tabla.records.filter(function(r){return !r.deleted&&crmDocumento_(r.values[4])===doc&&String(r.values[26])===periodo;}),ultimos=Object.create(null);
+ crmRecontarResumenesSeguimiento_(restantes);
+ restantes.forEach(function(r,i){var n=String(r.values[8]),t=marcaTiempoSeguimiento_(r.values,i);if(!ultimos[n]||t>=ultimos[n].t)ultimos[n]={r:r,t:t};});
+ for(var n=1;n<=3;n++){var item=ultimos[String(n)];if(item){asignacion.values[6+n]=item.r.values[17]||'';asignacion.values[9+n]=normalizarResultadoGestion_(item.r.values[15]||item.r.values[16]);}else if(String(n)===numero){asignacion.values[6+n]='';asignacion.values[9+n]='';}}
+ asignacion.dirty=true;
+ var noContactar=Object.create(null);crmTabla_('ESTUDIANTES_PERIODO').records.forEach(function(r){if(!r.deleted&&crmDocumento_(r.values[1])===doc&&r.values.slice(10,13).some(function(x){return normalizarResultadoGestion_(x)==='No contactar';}))noContactar[String(r.values[0])]=true;});
+ tabla.records.forEach(function(r){if(!r.deleted&&crmDocumento_(r.values[4])===doc&&normalizarResultadoGestion_(r.values[15])==='No contactar')noContactar[String(r.values[26])]=true;});
+ restricciones.records.forEach(function(r){if(!r.deleted&&crmDocumento_(r.values[0])===doc&&String(r.values[2])===periodo&&r.values[1]==='No contactar'&&!noContactar[periodo])crmMarcarEliminado_(r);});
+ if(Object.keys(noContactar).length&&!restricciones.records.some(function(r){return !r.deleted&&crmDocumento_(r.values[0])===doc&&r.values[1]==='No contactar';}))crmRecord_(restricciones,[doc,'No contactar',Object.keys(noContactar).sort().pop(),new Date()]);
+ var idLote=String(v[25]||'');if(idLote)lotes.records.forEach(function(r){if(r.deleted||String(r.values[0])!==idLote||String(r.values[12])!==periodo)return;var activos=tabla.records.filter(function(s){return !s.deleted&&String(s.values[25])===idLote&&String(s.values[26])===periodo;}),cantidad=new Set(activos.map(function(s){return crmDocumento_(s.values[4]);})).size,fallidos=Number(r.values[8])||0;if(!cantidad&&!fallidos)crmMarcarEliminado_(r);else{r.values[6]=cantidad+fallidos;r.values[7]=cantidad;r.dirty=true;}});
+ var state=crmEstado_();delete state.segPorDoc;delete state.epPorDoc;state.vistas=Object.create(null);crmMarcarDoc_(doc);invalidarCacheLecturas_();
+ return {exito:true,documento:doc,periodo:periodo,idSeguimiento:idSeguimiento,evidenciasEliminadas:eBorrar.length,accionesEliminadas:aBorrar.length};
+}
+
+function crmPendientesArchivos_(){try{return JSON.parse(PropertiesService.getScriptProperties().getProperty('CRM_ARCHIVOS_ELIMINAR')||'[]').length;}catch(e){return 1;}}
+function obtenerRevisionResumenCRM(){return {revision:crmVersionGlobal_(),periodo:CRM_PERIODO_||CRM_BASE_};}
+
+// Solo recalcula el prefijo automático; la conclusión escrita por la persona queda intacta.
+function crmRecontarResumenesSeguimiento_(registros){
+ var orden=registros.slice().sort(function(a,b){return marcaTiempoSeguimiento_(a.values,a.physical)-marcaTiempoSeguimiento_(b.values,b.physical)||a.physical-b.physical;}),contactos=[];
+ orden.forEach(function(r){var v=r.values,fecha=v[1] instanceof Date?Utilities.formatDate(v[1],Session.getScriptTimeZone(),'dd/MM/yyyy'):String(v[1]||'');contactos.push(fecha+' ('+String(v[10]||'')+')');var texto=String(v[17]||''),corte=texto.indexOf('. Motivo / Conclusión:');
+  if(!/^Seguimiento [123] \| Total contactos: \d+ \[/.test(texto)||corte<0)return;
+  var nuevo='Seguimiento '+String(v[8])+' | Total contactos: '+contactos.length+' ['+contactos.join(', ')+']. Resultado final: '+String(v[15]||v[16]||'')+texto.slice(corte);if(nuevo!==texto){v[17]=nuevo;r.dirty=true;}
+ });
 }
 
 // Revisión de un registro: evita sobrescribir una edición realizada en otra ventana.
@@ -2990,7 +3020,9 @@ function crmLlamar(periodo,nombre,args,operadorToken){
     'guardarOperadorGestionCRM':guardarOperadorGestionCRM,
     'obtenerHistorialIntegralCRM':obtenerHistorialIntegralCRM,
     'obtenerDistribucionAcademicaCRM':obtenerDistribucionAcademicaCRM,
-    'obtenerUltimaGestionOperadorCRM':obtenerUltimaGestionOperadorCRM
+    'obtenerUltimaGestionOperadorCRM':obtenerUltimaGestionOperadorCRM,
+    'eliminarEvidenciasPendientesCRM':eliminarEvidenciasPendientesCRM,
+    'obtenerRevisionResumenCRM':obtenerRevisionResumenCRM
   };
   if(typeof enviarLoteCorreosMasivos==='function')permitidas.enviarLoteCorreosMasivos=enviarLoteCorreosMasivos;
   if(!Object.prototype.hasOwnProperty.call(permitidas,nombre))throw new Error('Función no disponible en este proyecto: '+nombre);
@@ -3010,13 +3042,13 @@ function crmLlamar(periodo,nombre,args,operadorToken){
     if(['guardarGestionCompleta','registrarResultadoRapido','registrarCorreosMasivosManuales','adjuntarEvidenciaGestionPosterior','adjuntarEvidenciaLoteMasivo','enviarLoteCorreosMasivos'].indexOf(nombre)>=0||(nombre==='editarRegistroHistorial'&&args[4]))crmPrepararOperador_(operadorToken);
     if(nombre==='enviarLoteCorreosMasivos'||nombre==='registrarCorreosMasivosManuales')crmVerificarContacto_((args[0]||[]).map(function(e){return e.documento;}));
     if(nombre==='editarRegistroHistorial'||nombre==='eliminarRegistroHistorial'){
-      var token=args[nombre==='editarRegistroHistorial'?5:1];if(!token||token!==crmVersionSeguimiento_(args[0]))throw new Error('Este seguimiento cambió en otra ventana. Cierra y vuelve a abrir el historial antes de editar o eliminar.');
+      var token=args[nombre==='editarRegistroHistorial'?5:1];if(!token||token!==(nombre==='eliminarRegistroHistorial'?crmVersionSeguimientoGlobal_(args[0]):crmVersionSeguimiento_(args[0])))throw new Error('Este seguimiento cambió en otra ventana. Cierra y vuelve a abrir el historial antes de editar o eliminar.');
     }
     if(nombre==='registrarResultadoRapido'&&(!args[6]||args[6]!==crmVersionEstudiante_(args[0])))throw new Error('El resultado cambió o no terminó de cargar. Cierra y vuelve a abrir Resultados y evidencias antes de guardar.');
     var res=permitidas[nombre].apply(null,args);
-    if(escritura)crmFlush_();
+    if(escritura){crmFlush_();if(props.getProperty('CRM_ARCHIVOS_ELIMINAR')){var limpieza;try{limpieza=crmLimpiarArchivosEliminados_();}catch(errorLimpieza){limpieza={pendientes:1,avisos:['Los datos se guardaron, pero la limpieza de Drive quedó pendiente. Reintenta la limpieza.']};console.warn(String(errorLimpieza));}if(res&&typeof res==='object'&&(nombre==='eliminarRegistroHistorial'||nombre==='eliminarEvidenciasPendientesCRM'))res.archivos=limpieza;}}
     if(nombre==='buscarEstudiante'&&res){res.contactoCrm=crmCondicion_(res.documento,CRM_PERIODO_);var visible=crmResultadoVisible_(res.documento,{resultado:res.resultadoActual,numSeg:res.seguimientoActual,observaciones:res.conclusionActual});res.resultadoActual=visible.resultado;res.conclusionActual=visible.observaciones;res.resultadoHeredado=Boolean(visible.heredado);res.periodoOrigenResultado=visible.periodoOrigen||'';}
-    if(['obtenerDashboardYFiltro','obtenerPaginaDashboardCRM'].indexOf(nombre)>=0&&res&&res.lista){res.periodo=CRM_PERIODO_;res.lista.forEach(function(e){var c=crmCondicion_(e.documento,CRM_PERIODO_);e.contactoCrm={bloqueado:c.bloqueado,condicion:c.condicion,antecedente:c.antecedente};});}
+    if(['obtenerDashboardYFiltro','obtenerPaginaDashboardCRM'].indexOf(nombre)>=0&&res&&res.lista){res.periodo=CRM_PERIODO_;res.revisionDatos=crmVersionGlobal_();res.lista.forEach(function(e){var c=crmCondicion_(e.documento,CRM_PERIODO_);e.contactoCrm={bloqueado:c.bloqueado,condicion:c.condicion,antecedente:c.antecedente};});}
     if(nombre==='obtenerEstudiantesParaMasivo'&&Array.isArray(res))res=res.filter(function(e){return !crmCondicion_(e.documento,CRM_PERIODO_).bloqueado;});
     if(nombre==='obtenerHistorialEstudiante'&&res){res.versionDatosCrm=crmVersionEstudiante_(args[0]);(res.historial||[]).forEach(function(item){item.versionCrm=crmVersionSeguimiento_(item.idSeg);});}
     if(!escritura&&(props.getProperty('CACHE_DATOS_VERSION')||'0')!==versionInicio)throw new Error('CRM_REINTENTAR: Los datos se actualizaron durante la consulta.');

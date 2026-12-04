@@ -1,17 +1,19 @@
-CRM DE SEGUIMIENTO ACADÉMICO
+ELIMINACIÓN DE SEGUIMIENTOS Y RESUMEN AUTOMÁTICO
 
-Instalación de esta actualización
-1. Reemplaza completos Código.gs e Index.html en tu proyecto de Apps Script con los archivos de este repositorio.
-2. Guarda los cambios. Para actualizar el enlace publicado /exec, edita la implementación existente y selecciona una versión nueva.
-3. Vuelve a abrir el formulario. No requiere borrar hojas ni ejecutar nuevamente las migraciones.
+INSTALACIÓN
+Reemplaza completos Código.gs e Index.html con los archivos de esta entrega. Guarda y actualiza la implementación existente con una versión nueva. Vuelve a abrir el formulario para no usar una ventana con código antiguo. No requiere borrar hojas ni ejecutar nuevamente migraciones.
 
-Funcionamiento
-El nombre elegido se guarda por cuenta de Google y se recupera al abrir el formulario. Se aplica como filtro inicial en Resumen y Gestionar; el filtro puede cambiarse manualmente.
-Resumen muestra el total de estudiantes y su paginación con animaciones breves y flechas visibles en los filtros. La búsqueda superior se oculta solamente en Gestionar. El botón de recarga es opcional: los filtros se aplican automáticamente.
-En Gestionar se selecciona el último estudiante registrado por el operador en el periodo; si no hay seguimientos, se selecciona el primero. La marca verde y el símbolo ✓ identifican el último seguimiento. Retomar último abre su ficha. Anterior y Siguiente recorren el listado sin guardar ni contactar automáticamente.
-Los antecedentes por periodo se muestran al final de la ficha, sin desplegable; desde allí se puede consultar el historial completo.
-El formulario conserva al estudiante y el borrador al abrir otra pestaña, WhatsApp o correo. Durante el guardado se bloquea el doble envío. Ante un error, se conserva el formulario. Solo se cierra tras confirmación de éxito o una cancelación explícita.
-Registrar correo masivo está disponible en Herramientas, con plantillas, selección de responsables y estados, listas de correo 1 y correo 2 sin duplicados, evidencias y registro. No se muestra como opción dentro de Gestionar.
+ELIMINAR UN SEGUIMIENTO
+Desde Acciones → Ver historial, o desde Consultar todos los seguimientos al final de la ficha, abre el registro y pulsa Eliminar seguimiento. La confirmación identifica número, periodo, documento, fecha y resultado.
+La eliminación retira el seguimiento, sus filas de evidencias y sus acciones dependientes. Si pertenece a un lote, se recalculan sus cantidades o se retira el lote vacío. Se reconstruye el resultado con los registros restantes, conservando la ficha del estudiante, sus asignaciones y los demás seguimientos. Se recalculan los datos derivados, contadores, filtros, historial y reportes del sistema activo. También se actualizan los prefijos automáticos de cantidad de contactos, sin reescribir la conclusión humana.
+Si se elimina un No contactar equivocado, se revisa su restricción derivada. Se conserva cualquier otra restricción sustentada en registros vigentes o en otros periodos.
+Los archivos de Drive sin otras referencias activas se envían a la papelera. Los compartidos con otros registros se conservan. Si faltan permisos o quedan muchos archivos, el aviso identifica la limpieza pendiente y permite reintentar. La operación utiliza bloqueo, revisión de versión y diario de recuperación. Los periodos cerrados continúan siendo de consulta.
+No borra copias descargadas, informes estáticos ya exportados, respaldos anteriores ni mensajes o correos ya enviados. Estos elementos son copias externas, no registros activos del CRM.
 
-Verificación
-Sintaxis y pruebas locales de paginación, filtros, historial, último registro, navegación, correos y conservación del formulario. Guardar estos archivos en GitHub no publica cambios en Apps Script.
+RESUMEN AUTOMÁTICO
+Después de un guardado, resultado rápido, edición, eliminación, correo masivo o adjunto confirmado se actualiza Resumen en segundo plano sin cambiar los filtros elegidos.
+Mientras Resumen está visible se comprueba una versión ligera cada 30 segundos para detectar cambios de otras ventanas; solo se recargan los datos si esa versión cambió. También se comprueba al volver a Resumen o a la pestaña. Los cambios de otras ventanas se reflejan aproximadamente en ese intervalo cuando Resumen está visible, sujetos a la respuesta de Google.
+Se mantienen las protecciones del borrador y la prioridad de la selección manual del estudiante.
+
+PRUEBAS
+Comprobaciones locales con servicios simulados: eliminación entre periodos, evidencias, acciones, lotes, restricciones, versión obsoleta, periodo cerrado, archivos compartidos, permisos de Drive, interrupción recuperable, cancelación, reintento y actualización automática sin perder filtros. No se eliminaron registros reales ni se enviaron archivos reales a la papelera. La aplicación publicada y los permisos efectivos de Drive deben verificarse en su entorno al instalar la actualización.

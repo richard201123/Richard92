@@ -2189,6 +2189,16 @@ body.ui2 .ui9-resaltar #crmPaginaAnterior:not(:disabled){animation:ui9Retroceder
 @keyframes ui9Retroceder{50%{transform:translateX(-3px);background:#d4e9db}}
 @media(max-width:650px){body.ui2 .ui9-filtros-resumen{width:100%;flex-direction:column;align-items:stretch}body.ui2 .ui9-filtro{max-width:100%;flex:auto;width:100%}body.ui2 .ui9-recargar{align-self:flex-end}body.ui2 .ui9-pagination{margin:7px 9px 10px;padding:8px}body.ui2 .ui9-paginas-controles{width:100%;justify-content:space-between;gap:5px}body.ui2 #crmPaginaTexto{font-size:10px;flex:1;text-align:center}}
 @media(prefers-reduced-motion:reduce){body.ui2 .ui9-resaltar .ui9-cantidad,body.ui2 .ui9-resaltar #crmPaginaAnterior,body.ui2 .ui9-resaltar #crmPaginaSiguiente{animation:none!important;transition:none!important}}
+</style><style>#ui10GrupoActivo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #a9c9e4;background:#edf5ff;border-left:4px solid #518fc5;border-radius:8px;padding:9px 12px;margin:0 0 12px;font-size:12px;color:#214b71}#ui10GrupoActivo[hidden]{display:none!important}#ui10GrupoActivo .btn{font-size:11px;padding:5px 8px}#ui10GestionarGrupo{font-size:12px;padding:8px 11px;white-space:nowrap;background:#216643;color:#fff;border:1px solid #216643;border-radius:8px}#ui10GestionarGrupo:hover:not(:disabled){background:#184f33}#ui10GestionarGrupo:disabled{opacity:.45}#ui10GestionarGrupo:focus-visible{outline:3px solid #9bc4f1;outline-offset:2px}
+#modalRegistroCorreoMasivo .ui8-selector{width:100%}#modalRegistroCorreoMasivo #regCorreoMasivoResponsable{display:block!important;appearance:none!important;-webkit-appearance:none!important;background:#fff!important;background-image:none!important;border:2px solid #89b59a;border-radius:8px;min-height:40px;padding-right:42px;width:100%;cursor:pointer}#modalRegistroCorreoMasivo #regCorreoMasivoResponsable:focus-visible{outline:3px solid #94bff0;outline-offset:2px}
+</style><style>#ui11InvitacionGrupo{display:flex;flex-direction:column;gap:4px;align-items:flex-start;max-width:205px;flex:none}#ui11InvitacionGrupo[hidden],#ui10GestionarGrupo[hidden]{display:none!important}#ui11MensajeGrupo{font-size:10px;line-height:1.3;color:#286044;padding-left:2px}
+#ui11InvitacionGrupo.ui11-grupo-disponible #ui10GestionarGrupo{animation:ui11InvitarGrupo 2.4s ease-in-out infinite}
+#ui11InvitacionGrupo.ui11-grupo-disponible #ui11MensajeGrupo:before{content:'●';display:inline-block;margin-right:5px;color:#2f9560;animation:ui11PuntoGrupo 2.4s ease-in-out infinite}
+@keyframes ui11InvitarGrupo{0%,100%{box-shadow:0 0 0 0 #378c5a22}50%{box-shadow:0 0 0 4px #378c5a33;background:#287c50}}
+@keyframes ui11PuntoGrupo{0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:650px){#ui11InvitacionGrupo{max-width:100%;width:100%}#ui10GestionarGrupo{width:100%}}
+@media(prefers-reduced-motion:reduce){#ui11InvitacionGrupo.ui11-grupo-disponible #ui10GestionarGrupo,#ui11InvitacionGrupo.ui11-grupo-disponible #ui11MensajeGrupo:before{animation:none!important}}
+</style><style>.ui12-eliminar{margin-top:9px;border-radius:7px;border:1px solid #c45a62;color:#9b2733;background:#fff6f6;padding:7px 10px;font-size:12px}.ui12-eliminar:hover:not(:disabled){background:#fbe1e3}.ui12-eliminar:disabled{opacity:.5}.ui12-eliminar:focus-visible{outline:3px solid #e49da2;outline-offset:2px}#ui12EstadoEliminacion{margin:8px 16px;padding:9px 12px;border:1px solid #b8d5c2;border-radius:8px;background:#f0f8f3;font-size:12px}#ui12EstadoEliminacion[hidden]{display:none!important}#ui12ReintentarArchivos{font-size:11px;margin-left:7px}
 </style></head>
 <body class="ui2">
 <div id="toastContainer"></div>
@@ -2256,10 +2266,10 @@ body.ui2 .ui9-resaltar #crmPaginaAnterior:not(:disabled){animation:ui9Retroceder
 <div class="card-header d-flex flex-wrap justify-content-between align-items-center">
 <span class="fw-bold text-dark">Listado de estudiantes</span>
 <div class="d-flex gap-2 ui9-filtros-resumen">
-<div class="ui8-selector ui9-filtro"><select class="form-select form-select-sm" id="selRespDashboard" onchange="cambiarResponsableDashboard()">
+<div class="ui8-selector ui9-filtro"><select class="form-select form-select-sm" id="selRespDashboard" aria-label="Filtrar estudiantes por responsable" onchange="cambiarResponsableDashboard()">
 <option value="Todos">Todos los responsables</option>
 </select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-<div class="ui8-selector ui9-filtro"><select class="form-select form-select-sm" id="selFiltroDashboard" onchange="cargarDashboard()">
+<div class="ui8-selector ui9-filtro"><select class="form-select form-select-sm" id="selFiltroDashboard" aria-label="Filtrar estudiantes por estado" onchange="cargarDashboard()">
 <option selected="" value="Todos">Todos los estados</option>
 <option value="Contactados">📞 Todos los contactados</option>
 <option value="Sin Gestionar">⏳ Pendientes de contacto</option>
@@ -2273,7 +2283,7 @@ body.ui2 .ui9-resaltar #crmPaginaAnterior:not(:disabled){animation:ui9Retroceder
 <option value="Datos de contacto incorrecto">☎️ Datos de contacto incorrecto</option>
 <option value="No Matriculados">❌ Todos los no matriculados</option>
 <option value="Terminó su plan de estudios">Terminó su plan de estudios</option><option value="Pendiente opción de grado">Pendiente opción de grado</option><option value="Requiere acompañamiento">Requiere acompañamiento</option></select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-<button type="button" class="btn ui9-recargar" onclick="cargarDashboard()" title="Recargar los datos del listado. Los filtros se aplican automáticamente." aria-label="Recargar datos del listado">↻</button>
+<div id="ui11InvitacionGrupo" hidden><button type="button" id="ui10GestionarGrupo" onclick="ui10GestionarGrupo()" disabled hidden>Gestionar este grupo →</button><small id="ui11MensajeGrupo" role="status"></small></div><button type="button" class="btn ui9-recargar" onclick="cargarDashboard()" title="Recargar los datos del listado. Los filtros se aplican automáticamente." aria-label="Recargar datos del listado">↻</button>
 </div>
 </div>
 <div class="card-body p-0">
@@ -2319,7 +2329,7 @@ body.ui2 .ui9-resaltar #crmPaginaAnterior:not(:disabled){animation:ui9Retroceder
 </div>
 </div>
 <!-- VISTA GESTIÓN -->
-<div id="vistaGestion">
+<div id="vistaGestion"><div id="ui10GrupoActivo" hidden><strong id="ui10GrupoTexto"></strong><div class="d-flex gap-2"><button type="button" class="btn btn-outline-primary" onclick="cambiarVista('dashboard')">Cambiar grupo en Resumen</button><button type="button" class="btn btn-outline-secondary" onclick="ui10QuitarGrupo()">Ver todos los estados</button></div></div>
 <section class="card mb-3" id="crmHistorialPeriodos" hidden><div class="card-body py-2"><div class="d-flex flex-wrap align-items-center justify-content-between gap-2"><strong class="small">Historial del estudiante por periodo</strong><button type="button" class="btn btn-sm btn-outline-success ui8-historial-completo" onclick="ui4VerHistorialActual()">Consultar todos los seguimientos</button><button type="button" class="btn btn-sm btn-outline-primary" onclick="abrirEditorContactoCrm()">Actualizar correos y teléfonos</button></div><div id="crmHistorialPeriodosContenido" class="mt-2"></div></div></section>
 <div class="workflow-guide" id="guiaFlujoGestion">
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
@@ -3345,6 +3355,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
       }
 
       function cargarDashboard() {
+ document.getElementById('ui10GestionarGrupo').disabled=true;ui11ActualizarInvitacion(null);
         var version=++cargaDashboardVersion;var clavePagina=document.getElementById('selFiltroDashboard').value+'|'+document.getElementById('selRespDashboard').value+'|'+periodoCrmActual;if(clavePagina!==clavePaginaDashboardCrm){paginaDashboardCrm=0;clavePaginaDashboardCrm=clavePagina;}
         var filtroEstado = document.getElementById('selFiltroDashboard').value;
         var filtroResp = document.getElementById('selRespDashboard').value;
@@ -3650,11 +3661,12 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
       });
 
       function cargarListaGestion(forzar) {
+        var estadoGrupo=ui10EstadoGestion();ui10ActualizarGrupo();
         var resp=document.getElementById('selRespGestion').value;
         var selEst=document.getElementById('selEstudianteGestion');
-        var ahora=Date.now();
+        var ahora=Date.now(),claveGrupo=resp+'|'+estadoGrupo;
 
-        if(!forzar && ultimoRespListaGestion===resp && (ahora-ultimaCargaListaGestion)<30000 && selEst.options.length>1){
+        if(!forzar && ultimoRespListaGestion===claveGrupo && (ahora-ultimaCargaListaGestion)<30000 && selEst.options.length>1){
           actualizarAccionCorreoMasivoGestion_();
           return;
         }
@@ -3665,7 +3677,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
 
         crmServidor().withSuccessHandler(function(res){
           if(version!==cargaGestionVersion)return;
-          if(document.getElementById('selRespGestion').value!==resp)return;
+          if(document.getElementById('selRespGestion').value!==resp||ui10EstadoGestion()!==estadoGrupo)return;
 
           var frag=document.createDocumentFragment();
           var inicial=document.createElement('option');
@@ -3682,7 +3694,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
           });
 
           selEst.replaceChildren(frag);if(window.estudianteActual){var actual=String(window.estudianteActual.documento);if(Array.from(selEst.options).some(function(o){return o.value===actual;}))selEst.value=actual;}ui6ActualizarRecorrido();
-          ultimoRespListaGestion=resp;
+          ultimoRespListaGestion=claveGrupo;
           ultimaCargaListaGestion=Date.now();
 
           actualizarAccionCorreoMasivoGestion_(false,(res.lista||[]).length);
@@ -3691,7 +3703,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
           selEst.innerHTML='<option value="">-- Error al cargar --</option>';
           actualizarAccionCorreoMasivoGestion_(false,0);
           mostrarToast(e.message||String(e),'danger');
-        }).obtenerListaGestionRapida(resp);
+        }).obtenerListaGestionRapida(resp,estadoGrupo);
       }
 
       function limpiarPanelGestionSeleccion(){
@@ -3759,7 +3771,8 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
       }
 
       function cambiarResponsableGestion(){
- if(!ui5AutorizarSalida()){ui5RestaurarSelector('selRespGestion');return;}
+ ui10ActualizarGrupo();
+ if(!ui5AutorizarSalida()){ui5RestaurarSelector('selRespGestion');ui10ActualizarGrupo();return;}
         var input=document.getElementById('inputDocumento');
         if(input)input.value='';
 
@@ -3812,13 +3825,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
         ejecutarBusquedaPorValor(doc,false);
       }
 
-      function irEstudiante(documento) {
-        cambiarVista('gestion');
-        // Se conserva el responsable elegido.
-        var lista=document.getElementById('selEstudianteGestion'); if(lista) lista.value='';
-        document.getElementById('inputDocumento').value=documento;
-        ejecutarBusqueda(false);
-      }
+      function irEstudiante(documento) {ui10GestionarGrupo(documento);}
 
       function manejarEnter(e) {
         if (e.key === 'Enter') {
@@ -3841,7 +3848,7 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
  if(!ui5AutorizarSalida())return;
  ++ui4ConsultaVersion;document.getElementById('crmHistorialPeriodos').hidden=true;document.getElementById('crmHistorialPeriodosContenido').replaceChildren();
         valor=String(valor || '').trim();
-        if(!valor) return;
+        if(!valor) return;ui12BusquedaEnCurso=true;
         var btn=document.getElementById('btnBuscarEstudiante');
         if(btn){btn.disabled=true;btn.innerText='Buscando…';}
         document.getElementById('panelEstudiante').style.display='none';
@@ -3850,12 +3857,12 @@ document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.mat
         bloquearPanelRegistro();
         actualizarFlujoGestion(1);
 
-        crmServidor().withSuccessHandler(function(datos){
+        crmServidor().withSuccessHandler(function(datos){ui12BusquedaEnCurso=false;
           if(btn){btn.disabled=false;btn.innerText='Buscar';}
           // Evita que una búsqueda automática antigua reemplace una selección posterior.
           if(automatica && String(document.getElementById('inputDocumento').value || '').trim()!==valor) return;
           mostrarEstudiante(datos);
-        }).withFailureHandler(function(err){
+        }).withFailureHandler(function(err){ui12BusquedaEnCurso=false;
           if(btn){btn.disabled=false;btn.innerText='Buscar';}
           if(!automatica) mostrarToast(err.message || String(err),'danger');
         }).buscarEstudiante(valor);
@@ -3935,7 +3942,7 @@ function actualizarResultadoActualGestion(datos){
 
       function mostrarEstudiante(datos) {
         limpiarMensajesTemporalesGestion_();
-        window.estudianteActual = datos;
+        window.estudianteActual = datos;ui10DocumentoInicial='';
         document.getElementById('selEstudianteGestion').value=String(datos.documento);ui6ActualizarRecorrido();
         mostrarHistorialPeriodosCrm(datos);
         actualizarResultadoActualGestion(datos);
@@ -4259,25 +4266,7 @@ function abrirModalHistorial() {
       }
 
       function eliminarRegistroHistorialUI(idSeg) {
-        var item=(datosHistorial || []).find(function(x){return String(x.idSeg)===String(idSeg);});
-        var detalle=item ? ('Seguimiento '+(item.numSeg || '')+' · '+(item.resultado || '')) : 'este seguimiento';
-        if(!confirm('¿Eliminar '+detalle+'?\n\nSe actualizarán automáticamente el resultado final, datos, Dashboard, Gestión, filtros e historial.')) return;
-
-        crmServidor().withSuccessHandler(function(res){
-          mostrarToast('✅ Seguimiento eliminado y datos recalculados.');
-          refrescarDatosAplicacion();
-          var doc=(res && res.documento) || document.getElementById('lblDocumento').innerText;
-          if(doc){
-            crmServidor().withSuccessHandler(function(h){
-              mostrarHistorialInteligente(h);
-              if(window.estudianteActual && String(window.estudianteActual.documento)===String(doc)){
-                ejecutarBusquedaPorValor(doc,false);
-              }
-            }).obtenerHistorialEstudiante(doc);
-          }
-        }).withFailureHandler(function(err){
-          mostrarToast('❌ Error al eliminar: '+(err.message || String(err)),'danger');
-        }).eliminarRegistroHistorial(idSeg,item&&item.versionCrm);
+ var item=(datosHistorial||[]).find(function(x){return String(x.idSeg)===String(idSeg);});if(!item)return;item.periodo=periodoCrmActual;ui12EliminarRegistro(item);
       }
 
       function sincronizarRespuestaEdicionHistorial(){
@@ -4834,31 +4823,8 @@ function abrirModalHistorial() {
         agregarOpciones(origenGestion);
         agregarOpciones(origen);
 
-        var deseado=String(responsableInicial||'Todos');
-        var vieneDesdeGestion=(deseado!=='Todos');
-
-        if(vieneDesdeGestion){
-          var opcion=Array.from(sel.options).find(function(o){return o.value===deseado;});
-          if(opcion){
-            sel.value=deseado;
-            sel.disabled=true;
-            sel.style.display='none';
-
-            if(fijo){
-              fijo.style.display='flex';
-              if(fijoNombre)fijoNombre.textContent=opcion.textContent;
-            }
-          }else{
-            sel.disabled=false;
-            sel.style.display='';
-            if(fijo)fijo.style.display='none';
-          }
-        }else{
-          sel.disabled=false;
-          sel.style.display='';
-          if(fijo)fijo.style.display='none';
-          sel.value='Todos';
-        }
+        sel.disabled=false;sel.style.display='';if(fijo)fijo.style.display='none';
+        var deseado=responsableInicial||ui10ResponsableMasivo(sel);sel.value=Array.from(sel.options).some(function(o){return o.value===deseado;})?deseado:'Todos';
 
         cargarPlantillasCorreoMasivoDisponibles();
         bootstrap.Modal.getOrCreateInstance(document.getElementById('modalRegistroCorreoMasivo')).show();
@@ -7792,9 +7758,9 @@ document.getElementById('modalAmpliarImagen').addEventListener('hidden.bs.modal'
 <span class="correo-masivo-responsable-label">Responsable filtrado</span>
 <strong id="regCorreoMasivoResponsableFijoNombre">-</strong>
 <small>Este responsable fue definido previamente en Gestionar.</small>
-</div><select class="form-select" id="regCorreoMasivoResponsable" onchange="cambiarResponsableRegistroCorreoMasivo()">
+</div><div class="ui8-selector"><select class="form-select" id="regCorreoMasivoResponsable" onchange="cambiarResponsableRegistroCorreoMasivo()">
 <option value="Todos">Todos los responsables</option>
-</select>
+</select><span class="ui8-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div>
 </div><div class="mt-3">
 <label class="form-label fw-semibold small mb-1">Estados a incluir</label><span class="ayuda-contextual"><button type="button" class="boton-ayuda-contextual" aria-label="Ayuda: correo-masivo" aria-expanded="false" aria-controls="ayuda-correo-masivo" onclick="alternarAyudaContextual(this)">?</button><span>Ayuda</span></span><div id="ayuda-correo-masivo" class="texto-ayuda-contextual" hidden>Selecciona los estados de los estudiantes cuyo envío externo estás registrando. Correo 1 proviene de G y Correo 2 de H. Se omiten vacíos y se eliminan duplicados entre ambas listas. Este registro no envía correos.</div>
@@ -8105,7 +8071,7 @@ function crmServidor(){
     if(nombre==='withFailureHandler')return function(f){failure=f;return proxy;};
     if(nombre==='withUserObject')return function(o){userObject=o;return proxy;};
     return function(){var args=Array.from(arguments),intento=0;
-      function ejecutar(){google.script.run.withSuccessHandler(function(r){if(periodo===periodoCrmActual&&success&&(!/^(buscarEstudiante|obtenerDatosAuxiliares|obtenerHistorialEstudiante|historialPorPeriodosCRM|obtenerAccionesPendientes)$/.test(String(nombre))||consultaGestion===ui4ConsultaVersion))success(r,userObject);}).withFailureHandler(function(e){
+      function ejecutar(){google.script.run.withSuccessHandler(function(r){if(periodo===periodoCrmActual)ui12CambioConfirmado(String(nombre),r);if(periodo===periodoCrmActual&&success&&(!/^(buscarEstudiante|obtenerDatosAuxiliares|obtenerHistorialEstudiante|historialPorPeriodosCRM|obtenerAccionesPendientes)$/.test(String(nombre))||consultaGestion===ui4ConsultaVersion))success(r,userObject);}).withFailureHandler(function(e){
         if(periodo!==periodoCrmActual||(/^(buscarEstudiante|obtenerDatosAuxiliares|obtenerHistorialEstudiante|historialPorPeriodosCRM|obtenerAccionesPendientes)$/.test(String(nombre))&&consultaGestion!==ui4ConsultaVersion))return;
         if(String(e.message||e).includes('CRM_REINTENTAR:')&&intento++<2){setTimeout(ejecutar,500*intento);return;}
         if(failure)failure(e,userObject);
@@ -8133,7 +8099,7 @@ function cambiarPeriodoCrm(){
  ui4LimpiarGestion();ui4CerrarHistorial();
   if(!crmPeriodosListos)return;
   if(incorporacionCrmEnCurso){document.getElementById('crmPeriodoSelector').value=periodoCrmActual;return;}
-  periodoCrmActual=document.getElementById('crmPeriodoSelector').value;
+  periodoCrmActual=document.getElementById('crmPeriodoSelector').value;ui12RevisionResumen='';ui12ConsultandoRevision=false;ui10GrupoGestion=null;ui10DocumentoInicial='';ui10ActualizarGrupo();
   cargarOperadorCrm();
   revisionCargaCrm=null;['selRespDashboard','selRespGestion','selRespMasivo','selRespReportes'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='Todos';});
   ++cargaDashboardVersion;++cargaGestionVersion;++cargaReportesVersion;++versionBusquedaGestion;
@@ -8327,9 +8293,9 @@ function ui2ActualizarMiniPorcentajes(){
 }
 
 </script>
-<div class="modal fade" id="ui4HistorialModal" tabindex="-1" aria-hidden="true" aria-labelledby="ui4HistorialTitulo"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><h5 class="modal-title" id="ui4HistorialTitulo">Historial completo · todos los periodos</h5><p class="small mb-0" id="ui4HistorialNombre"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar historial"></button></div><div class="modal-body" id="ui4HistorialContenido"></div><div class="modal-footer d-flex gap-2" id="ui4HistorialPaginacion"></div></div></div></div><script>var ui4ConsultaVersion=0,ui4HistorialVersion=0,ui4HistorialDocumento='',ui4ReporteVersion=0;
+<div class="modal fade" id="ui4HistorialModal" tabindex="-1" aria-hidden="true" aria-labelledby="ui4HistorialTitulo"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><h5 class="modal-title" id="ui4HistorialTitulo">Historial completo · todos los periodos</h5><p class="small mb-0" id="ui4HistorialNombre"></p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar historial"></button></div><div id="ui12EstadoEliminacion" hidden role="status"><span id="ui12AvisoArchivos"></span><button type="button" class="btn btn-sm btn-outline-success" id="ui12ReintentarArchivos" hidden onclick="ui12ReintentarLimpieza()">Reintentar limpieza de Drive</button></div><div class="modal-body" id="ui4HistorialContenido"></div><div class="modal-footer d-flex gap-2" id="ui4HistorialPaginacion"></div></div></div></div><script>var ui4ConsultaVersion=0,ui4HistorialVersion=0,ui4HistorialDocumento='',ui4ReporteVersion=0;
 function ui4LimpiarGestion(){
- if(ui5GuardandoGestion)return;ui7AutoClave='';
+ if(ui5GuardandoGestion)return;ui12BusquedaEnCurso=false;ui7AutoClave='';
  ++ui4ConsultaVersion;++versionBusquedaGestion;clearTimeout(timerBusquedaGestion);
  limpiarGestionAlSalir_();
  ['crmHistorialPeriodosContenido','historialContenido','listaHistorial'].forEach(function(id){var e=document.getElementById(id);if(e)e.replaceChildren();});
@@ -8344,10 +8310,11 @@ function ui4VerHistorialActual(){if(window.estudianteActual)verHistorialDesdeDas
 function ui4CerrarHistorial(){++ui4HistorialVersion;ui4HistorialDocumento='';var m=document.getElementById('ui4HistorialModal');if(m&&typeof bootstrap!=='undefined'){var i=bootstrap.Modal.getInstance(m);if(i)i.hide();}}
 function verHistorialDesdeDashboard(documento){ui4HistorialDocumento=String(documento||'').trim();if(!ui4HistorialDocumento)return;bootstrap.Modal.getOrCreateInstance(document.getElementById('ui4HistorialModal')).show();ui4CargarHistorial(0);}
 function ui4CargarHistorial(pagina){
+ ui12PaginaHistorial=pagina;
  var version=++ui4HistorialVersion,doc=ui4HistorialDocumento,cont=document.getElementById('ui4HistorialContenido');cont.textContent='Consultando todos los periodos…';document.getElementById('ui4HistorialPaginacion').replaceChildren();
- crmServidor().withSuccessHandler(function(r){if(version!==ui4HistorialVersion||doc!==ui4HistorialDocumento)return;cont.replaceChildren();document.getElementById('ui4HistorialNombre').textContent=r.nombre+' · '+r.documento+' · '+r.total+' seguimientos';
+ crmServidor().withSuccessHandler(function(r){if(version!==ui4HistorialVersion||doc!==ui4HistorialDocumento)return;cont.replaceChildren();if(r.archivosPendientes)ui12AvisarArchivos({pendientes:r.archivosPendientes});document.getElementById('ui4HistorialNombre').textContent=r.nombre+' · '+r.documento+' · '+r.total+' seguimientos';
  if(!r.registros.length){cont.textContent='No hay seguimientos registrados para este estudiante.';return;}
- r.registros.forEach(function(item){var v=item.valores,d=document.createElement('details');d.className='ui4-history-item';var s=document.createElement('summary');s.textContent=(v[26]||'Periodo no registrado')+' · '+ui4Fecha(v[1])+' '+(v[2]||'')+' · '+(v[7]||'Autor no registrado')+' · '+(v[15]||'Sin resultado');d.appendChild(s);ui4Campos(d,r.cabeceras,v);
+ r.registros.forEach(function(item){var v=item.valores,d=document.createElement('details');d.className='ui4-history-item';var s=document.createElement('summary');s.textContent=(v[26]||'Periodo no registrado')+' · '+ui4Fecha(v[1])+' '+(v[2]||'')+' · '+(v[7]||'Autor no registrado')+' · '+(v[15]||'Sin resultado');d.appendChild(s);ui4Campos(d,r.cabeceras,v);ui12BotonEliminar(item,d);
  item.evidencias.forEach(function(ev){var title=document.createElement('h6');title.textContent='Evidencia adjunta';d.appendChild(title);ui4Campos(d,r.cabecerasEvidencias,ev);});cont.appendChild(d);});
  var nav=document.getElementById('ui4HistorialPaginacion');[['Anterior',r.pagina-1,r.pagina===0],['Siguiente',r.pagina+1,r.pagina+1>=r.totalPaginas]].forEach(function(info,i){if(i){var texto=document.createElement('span');texto.textContent='Página '+(r.pagina+1)+' de '+r.totalPaginas;nav.appendChild(texto);}var b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-outline-success';b.textContent=info[0];b.disabled=info[2];b.onclick=function(){ui4CargarHistorial(info[1]);};nav.appendChild(b);});
  }).withFailureHandler(function(e){if(version===ui4HistorialVersion)cont.textContent='No se pudo consultar el historial: '+(e.message||e);}).obtenerHistorialIntegralCRM(doc,pagina);
@@ -8438,13 +8405,13 @@ function ui7PrepararSeleccion(opciones){
  var select=document.getElementById('selEstudianteGestion'),actual=window.estudianteActual&&String(window.estudianteActual.documento)||'',ultimo=ui6UltimoRegistro&&String(ui6UltimoRegistro.documento)||'';
  opciones.forEach(function(o){if(o.ui7TextoBase===undefined)o.ui7TextoBase=o.textContent;var esUltimo=o.value===ultimo;o.textContent=(esUltimo?'✓ Último seguimiento · ':'')+o.ui7TextoBase;o.classList.toggle('ui7-opcion-ultimo',esUltimo);o.style.backgroundColor=esUltimo?'#dcf3e3':'';o.style.color=esUltimo?'#195735':'';});
  var elegida=opciones.find(function(o){return o.value===actual;});
- if(!actual)elegida=opciones.find(function(o){return o.value===ultimo;})||opciones[0];
+ if(!actual)elegida=opciones.find(function(o){return o.value===ui10DocumentoInicial;})||opciones.find(function(o){return o.value===ultimo;})||opciones[0];
  if(elegida)select.value=elegida.value;
  select.classList.toggle('ui7-seleccion-activa',!!select.value);select.classList.toggle('ui7-seleccion-ultimo',!!ultimo&&select.value===ultimo);
  var posicion=opciones.findIndex(function(o){return o.value===select.value;});
  if(!actual&&select.value&&!ui7UltimoCargando&&!ui5GuardandoGestion&&document.getElementById('vistaGestion').style.display==='block'){
   var doc=select.value,clave=periodoCrmActual+'|'+document.getElementById('selRespGestion').value+'|'+doc;
-  if(ui7AutoClave!==clave)setTimeout(function(){if(!window.estudianteActual&&!ui7UltimoCargando&&!ui5GuardandoGestion&&select.value===doc&&document.getElementById('vistaGestion').style.display==='block'&&ui7AutoClave!==clave){ui7AutoClave=clave;ejecutarBusquedaPorValor(doc,false);}},0);
+  var revisionConsulta=ui4ConsultaVersion;if(ui7AutoClave!==clave&&!ui12BusquedaEnCurso)setTimeout(function(){if(ui4ConsultaVersion===revisionConsulta&&!ui12BusquedaEnCurso&&!window.estudianteActual&&!ui7UltimoCargando&&!ui5GuardandoGestion&&select.value===doc&&document.getElementById('vistaGestion').style.display==='block'&&ui7AutoClave!==clave){ui7AutoClave=clave;ejecutarBusquedaPorValor(doc,false);}},0);
  }
  return posicion;
 }
@@ -8458,13 +8425,91 @@ function ui7PrepararSeleccion(opciones){
 }
 function ui8ActualizarRetomar(){var b=document.getElementById('ui8RetomarUltimo');if(!b)return;b.disabled=ui5GuardandoGestion||ui7UltimoCargando||!ui6OpcionesRevision().length;b.textContent=ui6UltimoRegistro?'Retomar último':'Ir al primero';b.title=ui6UltimoRegistro?'Abrir el último estudiante con seguimiento guardado en este periodo':'Abrir el primer estudiante del listado';}
 document.addEventListener('DOMContentLoaded',ui8ActualizarRetomar);
-</script><script>function ui9ActualizarVista(vista){document.body.classList.toggle('ui9-en-gestion',vista==='gestion');}
+</script><script>function ui9ActualizarVista(vista){document.body.classList.toggle('ui9-en-gestion',vista==='gestion');if(vista==='dashboard')ui12ComprobarCambiosResumen();}
 function ui9ActualizarPaginacion(res){
+ if(res.revisionDatos!==undefined)ui12RevisionResumen=String(res.revisionDatos);
+ ui10BotonGrupo(res);
  var total=Number(res.totalFiltrado)||0,pagina=Number(res.pagina)||0,cantidad=(res.lista||[]).length,inicio=total&&cantidad?pagina*50+1:0,fin=total&&cantidad?Math.min(total,pagina*50+cantidad):0;
  var cantidadEl=document.getElementById('ui9CantidadEstudiantes');cantidadEl.textContent=total?(inicio+'–'+fin+' de '+total.toLocaleString('es-CO')+' estudiantes'):'0 estudiantes en este filtro';cantidadEl.dataset.total=String(total);
  var barra=document.getElementById('ui9Paginacion'),clave=periodoCrmActual+'|'+document.getElementById('selRespDashboard').value+'|'+document.getElementById('selFiltroDashboard').value+'|'+pagina+'|'+total;
  if(barra.dataset.clave!==clave){barra.dataset.clave=clave;barra.classList.remove('ui9-resaltar');void barra.offsetWidth;barra.classList.add('ui9-resaltar');}
 }
 document.addEventListener('DOMContentLoaded',function(){ui9ActualizarVista(document.getElementById('vistaGestion').style.display==='block'?'gestion':'dashboard');});
+</script><script>var ui10GrupoGestion=null,ui10DocumentoInicial='';
+function ui10EstadoGestion(){return ui10GrupoGestion&&ui10GrupoGestion.periodo===periodoCrmActual?ui10GrupoGestion.estado:'Todos';}
+function ui10ActualizarGrupo(){
+ var barra=document.getElementById('ui10GrupoActivo');barra.hidden=!ui10GrupoGestion;if(!ui10GrupoGestion)return;
+ var sel=document.getElementById('selRespGestion'),responsable=sel.selectedOptions[0]?sel.selectedOptions[0].textContent:'Todos los responsables';
+ document.getElementById('ui10GrupoTexto').textContent='Grupo en revisión: '+ui10GrupoGestion.etiqueta+' · '+responsable;
+}
+function ui10GestionarGrupo(documento){
+ if(!documento&&!ui11PermiteGrupo(document.getElementById('selFiltroDashboard').value))return;
+ if(!ui5AutorizarSalida())return;ui4LimpiarGestion();
+ var estado=document.getElementById('selFiltroDashboard'),resp=document.getElementById('selRespDashboard');
+ ui10GrupoGestion={periodo:periodoCrmActual,estado:estado.value,etiqueta:estado.selectedOptions[0].textContent,responsable:resp.value};ui10DocumentoInicial=String(documento||'');ui7AutoClave='';
+ cambiarVista('gestion');
+ var destino=document.getElementById('selRespGestion');destino.value=resp.value;destino.crmVinculoAutomatico=false;
+ ultimaCargaListaGestion=0;ultimoRespListaGestion=null;ui10ActualizarGrupo();cargarListaGestion(true);
+}
+function ui10QuitarGrupo(){if(!ui5AutorizarSalida())return;ui10GrupoGestion=null;ui10DocumentoInicial='';ui4LimpiarGestion();ui10ActualizarGrupo();ultimaCargaListaGestion=0;cargarListaGestion(true);}
+function ui10BotonGrupo(res){var boton=document.getElementById('ui10GestionarGrupo');if(!boton)return;boton.disabled=!(Number(res.totalFiltrado)>0);boton.title='Gestionar los '+(Number(res.totalFiltrado)||0)+' estudiantes que coinciden con los filtros actuales, incluyendo todas las páginas.';ui11ActualizarInvitacion(res);}
+function ui10ResponsableMasivo(select){
+ var actor=operadorGestionCrm&&operadorGestionCrm.operador;if(!actor)return 'Todos';
+ function n(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();}
+ var opciones=Array.from(select.options),nombre=n(actor.nombre),elegida=opciones.find(function(o){return o.value==='R|'+actor.id;})||opciones.find(function(o){return n(o.value.replace(/^R\|/,''))===nombre;});
+ if(!elegida){var unicas=opciones.filter(function(o){var t=n(o.textContent);return t===nombre||t.indexOf(nombre+' - ')===0||t.indexOf(nombre+' · ')===0;});if(unicas.length===1)elegida=unicas[0];}
+ if(!elegida){elegida=document.createElement('option');elegida.value='R|'+actor.nombre;elegida.textContent=actor.nombre;select.appendChild(elegida);}
+ return elegida.value;
+}
+document.addEventListener('DOMContentLoaded',ui10ActualizarGrupo);
+</script><script>function ui11PermiteGrupo(estado){
+ return estado!=='Todos'&&estado!=='Matriculados';
+}
+function ui11ActualizarInvitacion(res){
+ var selector=document.getElementById('selFiltroDashboard'),boton=document.getElementById('ui10GestionarGrupo'),zona=document.getElementById('ui11InvitacionGrupo'),mensaje=document.getElementById('ui11MensajeGrupo');if(!selector||!boton||!zona)return;
+ var mostrar=ui11PermiteGrupo(selector.value);zona.hidden=!mostrar;boton.hidden=!mostrar;
+ if(!mostrar)return;
+ var total=res?Number(res.totalFiltrado)||0:null;zona.classList.toggle('ui11-grupo-disponible',total!==null&&total>0);
+ mensaje.textContent=total===null?'Consultando este grupo…':total>0?'Continúa el seguimiento de este grupo':'Sin estudiantes para este filtro';
+}
+document.addEventListener('DOMContentLoaded',function(){ui11ActualizarInvitacion(null);});
+</script><script>var ui12BusquedaEnCurso=false,ui12Eliminando=false,ui12TemporizadorResumen=null,ui12PaginaHistorial=0;
+function ui12CambioConfirmado(nombre,res){
+ if(!/^(guardarGestionCompleta|registrarResultadoRapido|editarRegistroHistorial|eliminarRegistroHistorial|registrarCorreosMasivosManuales|adjuntarEvidenciaGestionPosterior|adjuntarEvidenciaLoteMasivo|enviarLoteCorreosMasivos|guardarContactoEstudianteCRM)$/.test(nombre))return;
+ if(!(res==='OK'||res&&(res.exito===true||res.ok===true||Number(res.enviados)>0)))return;
+ ultimaCargaListaGestion=0;clearTimeout(ui12TemporizadorResumen);var periodo=periodoCrmActual;
+ ui12TemporizadorResumen=setTimeout(function(){if(periodo!==periodoCrmActual||!crmPeriodosListos)return;cargarDashboard();if(document.getElementById('vistaReportes').style.display==='block')cargarReportesGraficos();if(/guardarGestion|registrarResultado|registrarCorreos|eliminarRegistro|editarRegistro/.test(nombre))ui6CargarUltimoRegistro();if(/^adjuntarEvidencia/.test(nombre)&&document.getElementById('ui4HistorialModal').classList.contains('show'))ui4CargarHistorial(ui12PaginaHistorial);},180);
+}
+function ui12BotonEliminar(item,contenedor){
+ var b=document.createElement('button');b.type='button';b.className='btn btn-sm btn-outline-danger ui12-eliminar';b.textContent='Eliminar seguimiento';b.dataset.puedeEliminar=item.puedeEliminar&&item.versionCrm?'1':'0';b.disabled=b.dataset.puedeEliminar!=='1'||ui12Eliminando;b.title=item.puedeEliminar?'Eliminar este seguimiento y recalcular sus resultados':'Periodo cerrado: solo permite consultas';b.onclick=function(){ui12EliminarRegistro(item);};contenedor.appendChild(b);
+}
+function ui12BloquearEliminacion(estado){ui12Eliminando=estado;document.querySelectorAll('.ui12-eliminar').forEach(function(b){b.disabled=estado||b.dataset.puedeEliminar!=='1';});}
+function ui12EliminarRegistro(item){
+ if(ui12Eliminando||ui5GuardandoGestion)return;
+ var v=item.valores||[],id=String(v[0]||item.idSeg||''),periodo=String(v[26]||item.periodo||periodoCrmActual),version=item.versionCrm;
+ if(!id||!version){mostrarToast('Actualiza el historial antes de eliminar este registro.','info');return;}
+ var detalle='Seguimiento '+(v[8]||item.numSeg||'')+' · '+(v[15]||item.resultado||'')+' · Periodo '+periodo+' · Documento '+(v[4]||window.estudianteActual&&window.estudianteActual.documento||'')+' · '+(v[1]||item.fecha||'');
+ if(!confirm('¿Eliminar '+detalle+'?\n\nSe retirará el seguimiento, sus evidencias y acciones vinculadas. Se recalcularán el estado, los filtros y los reportes. Los archivos sin otras referencias se enviarán a la papelera de Drive. Los demás registros y la ficha del estudiante se conservan.'))return;
+ ui12BloquearEliminacion(true);
+ crmServidor().withSuccessHandler(function(res){ui12BloquearEliminacion(false);if(!res||res.exito!==true){mostrarToast('No se recibió confirmación de la eliminación. Actualiza el historial antes de reintentar.','danger');return;}
+  mostrarToast('Seguimiento eliminado. Resultados y resúmenes recalculados.');ui12AvisarArchivos(res.archivos);
+  if(document.getElementById('ui4HistorialModal').classList.contains('show'))ui4CargarHistorial(ui12PaginaHistorial);
+  if(document.getElementById('modalHistorial').classList.contains('show'))crmServidor().withSuccessHandler(function(h){datosHistorial=h.historial||[];if(document.getElementById('modalHistorial').classList.contains('show'))abrirModalHistorial();}).obtenerHistorialEstudiante(res.documento);
+  if(window.estudianteActual&&String(window.estudianteActual.documento)===String(res.documento)&&!ui5HayBorrador())crmServidor().withSuccessHandler(function(datos){if(window.estudianteActual&&String(window.estudianteActual.documento)===String(res.documento)&&!ui5HayBorrador())mostrarEstudiante(datos);}).buscarEstudiante(res.documento);
+ }).withFailureHandler(function(e){ui12BloquearEliminacion(false);mostrarToast('No se pudo eliminar: '+escaparHtml(e.message||String(e)),'danger');}).eliminarRegistroHistorial(id,version,periodo);
+}
+function ui12AvisarArchivos(info){var aviso=document.getElementById('ui12EstadoEliminacion'),texto=document.getElementById('ui12AvisoArchivos'),boton=document.getElementById('ui12ReintentarArchivos');aviso.hidden=false;
+ if(info&&info.pendientes){texto.textContent='El seguimiento fue eliminado. Quedan '+info.pendientes+' archivos de Drive pendientes de retirar; revisa los permisos o reintenta.';boton.hidden=false;}
+ else{texto.textContent='Eliminación confirmada.'+(info&&info.compartidosConservados?' Los archivos compartidos con otros registros se conservaron.':'');boton.hidden=true;}
+}
+function ui12ReintentarLimpieza(){var b=document.getElementById('ui12ReintentarArchivos');b.disabled=true;crmServidor().withSuccessHandler(function(res){b.disabled=false;ui12AvisarArchivos(res.archivos);}).withFailureHandler(function(e){b.disabled=false;mostrarToast('No se pudo terminar la limpieza: '+escaparHtml(e.message||String(e)),'danger');}).eliminarEvidenciasPendientesCRM();}
+var ui12RevisionResumen='',ui12ConsultandoRevision=false;
+function ui12ComprobarCambiosResumen(){
+ if(ui12ConsultandoRevision||document.hidden||!crmPeriodosListos||document.getElementById('vistaDashboard').style.display==='none'||ui5GuardandoGestion||ui12Eliminando)return;
+ var periodo=periodoCrmActual;ui12ConsultandoRevision=true;
+ crmServidor().withSuccessHandler(function(r){ui12ConsultandoRevision=false;if(periodo!==periodoCrmActual||!r||r.revision===undefined)return;var actual=String(r.revision);if(actual!==ui12RevisionResumen){ui12RevisionResumen=actual;cargarDashboard();}}).withFailureHandler(function(){ui12ConsultandoRevision=false;}).obtenerRevisionResumenCRM();
+}
+document.addEventListener('DOMContentLoaded',function(){setInterval(ui12ComprobarCambiosResumen,30000);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)ui12ComprobarCambiosResumen();});
 </script></body>
 </html>
