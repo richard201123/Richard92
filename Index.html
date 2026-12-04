@@ -3099,6 +3099,7 @@ function reportarErrorCliente(tipo,mensaje,detalle){
         select.replaceChildren();var todos=document.createElement('option');todos.value='Todos';todos.textContent='Todos los responsables';select.appendChild(todos);
         opciones.forEach(function(r){var o=document.createElement('option');o.value=r.valor;o.textContent=r.texto;select.appendChild(o);});
         select.value=opciones.some(function(o){return o.valor===anterior;}) ? anterior : 'Todos';
+ if(id==='selRespDashboard'||id==='selRespGestion')vincularListadoOperadorCrm(false);
       }
       function actualizarFiltrosResponsablesUI(opciones){
         ['selRespDashboard','selRespGestion','selRespMasivo','selRespReportes'].forEach(function(id){actualizarUnFiltroResponsableUI(id,opciones);});
@@ -8152,6 +8153,7 @@ function pintarOperadorCrm(perfil){
  var select=document.getElementById('crmOperadorSelector');if(!select)return;select.replaceChildren();var vacio=document.createElement('option');vacio.value='';vacio.textContent='Selecciona tu nombre';vacio.disabled=true;select.appendChild(vacio);
  (perfil.responsables||[]).forEach(function(r){var o=document.createElement('option');o.value=r.id;o.textContent=r.nombre+(r.cargo?' · '+r.cargo:'');select.appendChild(o);});
  operadorGestionCrm=perfil.operador?perfil:null;select.value=perfil.operador?perfil.operador.id:'';select.disabled=false;
+ vincularListadoOperadorCrm();
  document.getElementById('crmOperadorEstado').textContent=perfil.operador?'Los nuevos registros quedarán a nombre de '+perfil.operador.nombre+'.':'Selecciona quién realiza la gestión antes de guardar seguimientos o evidencias.';
 }
 function cargarOperadorCrm(){
@@ -8267,5 +8269,25 @@ document.addEventListener('DOMContentLoaded',function(){
  document.getElementById('ui4HistorialModal').addEventListener('hidden.bs.modal',function(){++ui4HistorialVersion;ui4HistorialDocumento='';document.getElementById('ui4HistorialContenido').replaceChildren();});
 });
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(document.getElementById('vistaGestion').style.display==='block')ui4LimpiarGestion();ui4CerrarHistorial();}});
+</script><script>// La identidad del gestor propone su mismo grupo, sin cambiar las asignaciones.
+function vincularListadoOperadorCrm(reiniciar){
+ var perfil=operadorGestionCrm&&operadorGestionCrm.operador;if(!perfil)return;
+ function normal(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').toLowerCase();}
+ var nombre=normal(perfil.nombre),id=String(perfil.id||''),cambioGestion=false;
+ ['selRespDashboard','selRespGestion'].forEach(function(key){
+  var select=document.getElementById(key);if(!select)return;
+  if(reiniciar!==false)select.crmVinculoAutomatico=true;
+  if(select.crmVinculoAutomatico!==true)return;
+  var opciones=Array.from(select.options).filter(function(o){return o.value!=='Todos'&&!o.crmOpcionOperador;});
+  var elegido=opciones.find(function(o){return o.value==='R|'+id;})||opciones.find(function(o){return normal(o.value.replace(/^R\|/,''))===nombre;});
+  if(!elegido){var coincidencias=opciones.filter(function(o){var t=normal(o.textContent);return t===nombre||t.indexOf(nombre+' - ')===0||t.indexOf(nombre+' · ')===0;});if(coincidencias.length===1)elegido=coincidencias[0];}
+  if(!elegido){var valor='R|'+id;elegido=Array.from(select.options).find(function(o){return o.crmOpcionOperador&&o.value===valor;});if(!elegido){elegido=document.createElement('option');elegido.value=valor;elegido.textContent=perfil.nombre;elegido.crmOpcionOperador=true;select.appendChild(elegido);}}
+  if(key==='selRespGestion'&&select.value!==elegido.value)cambioGestion=true;
+  select.value=elegido.value;
+ });
+ if(reiniciar!==false){ui4LimpiarGestion();cargarDashboard();cargarListaGestion(true);}
+ else if(cambioGestion)cargarListaGestion(true);
+}
+document.addEventListener('DOMContentLoaded',function(){['selRespDashboard','selRespGestion'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',function(){e.crmVinculoAutomatico=false;});});});
 </script></body>
 </html>
