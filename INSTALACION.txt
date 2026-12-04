@@ -1,0 +1,14 @@
+ACTUALIZACIÓN DE SELECTORES, HISTORIAL Y REPORTES
+
+1. En Apps Script, reemplaza todo Código.gs con Codigo-historial-reportes.gs.txt.
+2. Reemplaza todo Index.html con Index-historial-reportes.html.txt.
+3. Guarda ambos archivos. Para reflejarlo en el enlace /exec publicado, edita la implementación existente y selecciona una versión nueva. Después vuelve a abrir el formulario.
+
+No requiere migraciones nuevas, borrar hojas ni ejecutar la integración nuevamente.
+
+Realiza la gestión y Periodo académico presentan un selector visible, con animación breve al cargar. La animación respeta la preferencia de reducir movimiento.
+Gestionar comienza limpio; al salir de sección o cambiar de pestaña se descarta el borrador sin guardarlo. Los registros previamente guardados se conservan.
+Acciones → Ver historial consulta todos los periodos en páginas de 25 seguimientos. Abre cada registro para consultar los campos y evidencias, con sus autores originales. Los registros antiguos se muestran tal como fueron guardados.
+Reportes incluye barras de estudiantes únicos por escuela y programa, según periodo y responsable seleccionados.
+
+Validación: sintaxis, historial entre periodos, evidencias, paginación, conteos sin duplicados, filtros y pruebas de interacción locales. No se ha modificado ni probado la implementación publicada en Google.
