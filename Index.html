@@ -2143,7 +2143,7 @@ body.ui2 .ui3-action-chevron{display:inline-flex!important;width:20px;height:20p
 <div class="ui2-identity"><span class="ui2-avatar" id="ui2GestorIniciales" aria-hidden="true">—</span><div class="ui2-identity-fields"><label for="crmOperadorSelector">Realiza la gestión · elige tu nombre</label><select id="crmOperadorSelector" class="form-select form-select-sm" style="width:auto;max-width:260px" disabled onchange="guardarOperadorCrm()" aria-describedby="crmOperadorEstado"><option value="">Cargando responsables…</option></select><span id="crmOperadorEstado" class="small text-muted" role="status">Identifica a la persona que realiza el seguimiento.</span></div></div></header>
 <div class="ui2-context" aria-label="Periodo de seguimiento"><div class="ui2-breadcrumb">Inicio / <strong id="ui2VistaActual">Resumen</strong></div><div class="ui2-period"><label for="crmPeriodoSelector">Periodo académico · cambiar</label><select id="crmPeriodoSelector" class="form-select form-select-sm" style="width:auto" disabled onchange="cambiarPeriodoCrm()"></select><button type="button" class="btn" onclick="ui2AbrirAyuda()" title="Ayuda sobre el periodo" aria-label="Ayuda sobre el periodo">?</button></div></div><span id="crmPeriodoEstado" role="status" class="small text-muted">Cargando periodos…</span>
 <!-- VISTA DASHBOARD -->
-<div id="vistaDashboard">
+<div id="vistaDashboard"><p id="crmFiltroOperadorAviso" class="small text-muted" role="status"></p>
 <section class="dashboard-summary-shell mb-3" id="dashboardSummaryShell">
 <div class="dashboard-summary-head">
 <div class="dashboard-summary-title">
@@ -3099,10 +3099,10 @@ function reportarErrorCliente(tipo,mensaje,detalle){
         select.replaceChildren();var todos=document.createElement('option');todos.value='Todos';todos.textContent='Todos los responsables';select.appendChild(todos);
         opciones.forEach(function(r){var o=document.createElement('option');o.value=r.valor;o.textContent=r.texto;select.appendChild(o);});
         select.value=opciones.some(function(o){return o.valor===anterior;}) ? anterior : 'Todos';
- if(id==='selRespDashboard'||id==='selRespGestion')vincularListadoOperadorCrm(false);
       }
       function actualizarFiltrosResponsablesUI(opciones){
         ['selRespDashboard','selRespGestion','selRespMasivo','selRespReportes'].forEach(function(id){actualizarUnFiltroResponsableUI(id,opciones);});
+ vincularListadoOperadorCrm(false);
       }
       var cargaDashboardVersion=0,cargaGestionVersion=0,cargaReportesVersion=0,cargaMasivosVersion=0;
       var ultimaCargaListaGestion=0,ultimoRespListaGestion=null;
@@ -8147,23 +8147,33 @@ function pintarRevisionCargaCrm(){
  var body=document.createElement('tbody');res.detalle.slice(paginaRevisionCrm*100,(paginaRevisionCrm+1)*100).forEach(function(r){var fila=document.createElement('tr');[r.documento,r.nombre,r.accion,r.condicion+(r.antecedente?' · '+r.antecedente.etiqueta+': '+(r.antecedente.resultado||'Pendiente de contacto'):'')].forEach(function(t){var td=document.createElement('td');td.textContent=t;fila.appendChild(td);});body.appendChild(fila);});tabla.appendChild(body);cont.appendChild(tabla);
 }
 
-// Se muestra por cuenta de Google: cada persona confirma su nombre, no el equipo.
-var operadorGestionCrm=null;
-function pintarOperadorCrm(perfil){
- var select=document.getElementById('crmOperadorSelector');if(!select)return;select.replaceChildren();var vacio=document.createElement('option');vacio.value='';vacio.textContent='Selecciona tu nombre';vacio.disabled=true;select.appendChild(vacio);
+// Cada apertura exige elegir el nombre. La sesión conserva la elección al cambiar de periodo.
+var operadorGestionCrm=null,versionOperadorCrm=0;
+function pintarOperadorCrm(perfil,confirmado){
+ var select=document.getElementById('crmOperadorSelector');if(!select)return;
+ var elegido=confirmado===true?perfil.operador:(operadorGestionCrm&&operadorGestionCrm.operador);
+ var responsable=elegido&&(perfil.responsables||[]).find(function(r){return r.id===elegido.id;});
+ operadorGestionCrm=responsable?{operador:responsable,token:perfil.token,responsables:perfil.responsables}:null;
+ select.replaceChildren();var vacio=document.createElement('option');vacio.value='';vacio.textContent='Elige tu nombre';vacio.disabled=true;select.appendChild(vacio);
  (perfil.responsables||[]).forEach(function(r){var o=document.createElement('option');o.value=r.id;o.textContent=r.nombre+(r.cargo?' · '+r.cargo:'');select.appendChild(o);});
- operadorGestionCrm=perfil.operador?perfil:null;select.value=perfil.operador?perfil.operador.id:'';select.disabled=false;
- vincularListadoOperadorCrm();
- document.getElementById('crmOperadorEstado').textContent=perfil.operador?'Los nuevos registros quedarán a nombre de '+perfil.operador.nombre+'.':'Selecciona quién realiza la gestión antes de guardar seguimientos o evidencias.';
+ select.value=responsable?responsable.id:'';select.disabled=false;
+ document.getElementById('crmOperadorEstado').textContent=responsable?'Los nuevos registros quedarán a nombre de '+responsable.nombre+'.':'Se muestran todos los estudiantes. Elige tu nombre para ver tu listado y registrar gestiones.';
+ if(typeof ui2ActualizarGestor==='function')ui2ActualizarGestor();
 }
 function cargarOperadorCrm(){
- var select=document.getElementById('crmOperadorSelector');if(!select)return;select.disabled=true;
- crmServidor().withSuccessHandler(pintarOperadorCrm).withFailureHandler(function(e){select.disabled=false;document.getElementById('crmOperadorEstado').textContent=e.message||String(e);}).obtenerOperadorGestionCRM();
+ var select=document.getElementById('crmOperadorSelector');if(!select)return;select.disabled=true;var version=++versionOperadorCrm;
+ crmServidor().withSuccessHandler(function(perfil){if(version!==versionOperadorCrm)return;
+  // El token debe corresponder al nombre activo en esta sesión, nunca a otro guardado en la cuenta.
+  var activo=operadorGestionCrm&&operadorGestionCrm.operador;
+  if(activo&&(!perfil.operador||perfil.operador.id!==activo.id)){operadorGestionCrm=null;}
+  pintarOperadorCrm(perfil,false);
+  if(operadorGestionCrm)vincularListadoOperadorCrm(true);
+ }).withFailureHandler(function(e){if(version!==versionOperadorCrm)return;select.disabled=false;document.getElementById('crmOperadorEstado').textContent='No se pudo cargar la lista de nombres: '+(e.message||String(e));}).obtenerOperadorGestionCRM();
 }
 function guardarOperadorCrm(){
- var select=document.getElementById('crmOperadorSelector'),id=select.value,antes=operadorGestionCrm;if(!id)return;select.disabled=true;
- document.getElementById('crmOperadorEstado').textContent='Guardando quién realiza la gestión…';
- crmServidor().withSuccessHandler(pintarOperadorCrm).withFailureHandler(function(e){select.disabled=false;select.value=antes&&antes.operador?antes.operador.id:'';document.getElementById('crmOperadorEstado').textContent=e.message||String(e);}).guardarOperadorGestionCRM(id);
+ var select=document.getElementById('crmOperadorSelector'),id=select.value,antes=operadorGestionCrm;if(!id)return;select.disabled=true;var version=++versionOperadorCrm;
+ document.getElementById('crmOperadorEstado').textContent='Actualizando tu nombre y listado…';
+ crmServidor().withSuccessHandler(function(perfil){if(version!==versionOperadorCrm)return;pintarOperadorCrm(perfil,true);vincularListadoOperadorCrm(true);}).withFailureHandler(function(e){if(version!==versionOperadorCrm)return;select.disabled=false;select.value=antes&&antes.operador?antes.operador.id:'';document.getElementById('crmOperadorEstado').textContent=e.message||String(e);}).guardarOperadorGestionCRM(id);
 }
 
 var editorContactoCrm=null;
@@ -8269,25 +8279,26 @@ document.addEventListener('DOMContentLoaded',function(){
  document.getElementById('ui4HistorialModal').addEventListener('hidden.bs.modal',function(){++ui4HistorialVersion;ui4HistorialDocumento='';document.getElementById('ui4HistorialContenido').replaceChildren();});
 });
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(document.getElementById('vistaGestion').style.display==='block')ui4LimpiarGestion();ui4CerrarHistorial();}});
-</script><script>// La identidad del gestor propone su mismo grupo, sin cambiar las asignaciones.
-function vincularListadoOperadorCrm(reiniciar){
+</script><script>// Se selecciona una opción real del listado; nunca se fabrican filtros por ID.
+function vincularListadoOperadorCrm(recargar){
  var perfil=operadorGestionCrm&&operadorGestionCrm.operador;if(!perfil)return;
  function normal(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').toLowerCase();}
- var nombre=normal(perfil.nombre),id=String(perfil.id||''),cambioGestion=false;
+ var nombre=normal(perfil.nombre),id=String(perfil.id||''),encontrado=false,cambioGestion=false;
  ['selRespDashboard','selRespGestion'].forEach(function(key){
   var select=document.getElementById(key);if(!select)return;
-  if(reiniciar!==false)select.crmVinculoAutomatico=true;
+  if(recargar===true)select.crmVinculoAutomatico=true;
   if(select.crmVinculoAutomatico!==true)return;
-  var opciones=Array.from(select.options).filter(function(o){return o.value!=='Todos'&&!o.crmOpcionOperador;});
+  var opciones=Array.from(select.options).filter(function(o){return o.value!=='Todos';});
   var elegido=opciones.find(function(o){return o.value==='R|'+id;})||opciones.find(function(o){return normal(o.value.replace(/^R\|/,''))===nombre;});
   if(!elegido){var coincidencias=opciones.filter(function(o){var t=normal(o.textContent);return t===nombre||t.indexOf(nombre+' - ')===0||t.indexOf(nombre+' · ')===0;});if(coincidencias.length===1)elegido=coincidencias[0];}
-  if(!elegido){var valor='R|'+id;elegido=Array.from(select.options).find(function(o){return o.crmOpcionOperador&&o.value===valor;});if(!elegido){elegido=document.createElement('option');elegido.value=valor;elegido.textContent=perfil.nombre;elegido.crmOpcionOperador=true;select.appendChild(elegido);}}
-  if(key==='selRespGestion'&&select.value!==elegido.value)cambioGestion=true;
-  select.value=elegido.value;
+  var valor=elegido?elegido.value:'Todos';if(elegido)encontrado=true;
+  if(key==='selRespGestion'&&select.value!==valor)cambioGestion=true;
+  select.value=valor;
  });
- if(reiniciar!==false){ui4LimpiarGestion();cargarDashboard();cargarListaGestion(true);}
+ var aviso=document.getElementById('crmFiltroOperadorAviso');if(aviso)aviso.textContent=encontrado?'':'Tu nombre no tiene una asignación coincidente en este periodo. Se muestran todos los estudiantes; puedes elegir otro responsable en el filtro.';
+ if(recargar===true){ui4LimpiarGestion();paginaDashboardCrm=0;cargarDashboard();cargarListaGestion(true);}
  else if(cambioGestion)cargarListaGestion(true);
 }
-document.addEventListener('DOMContentLoaded',function(){['selRespDashboard','selRespGestion'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',function(){e.crmVinculoAutomatico=false;});});});
+document.addEventListener('DOMContentLoaded',function(){['selRespDashboard','selRespGestion'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',function(){e.crmVinculoAutomatico=false;var aviso=document.getElementById('crmFiltroOperadorAviso');if(aviso)aviso.textContent='';});});});
 </script></body>
 </html>
