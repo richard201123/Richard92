@@ -1,50 +1,14 @@
-RESPALDO HISTÓRICO · GESTIÓN INTEGRAL
+CRM DE SEGUIMIENTO ACADÉMICO — GESTIÓN INTEGRAL
 
-Versión entregada antes de la corrección sobre la base anterior.
-El usuario reportó que esta versión no cargaba los datos; se conserva para revisión posterior.
-Este respaldo no sustituye main y no se ha desplegado en Apps Script.
-Los archivos Código.gs e Index.html reproducen la entrega Codigo-gestion-integral.gs.txt e Index-gestion-integral.html.txt.
-No corresponde a la entrega posterior Codigo-correccion-base-anterior.gs.txt.
+Esta versión fue confirmada como funcional por el usuario y sustituye la versión anterior de la rama main. Se conservan completos Código.gs e Index.html de la rama respaldo/gestion-integral-2026-12-04.
 
-ACTUALIZACIÓN: RESPONSABLES, ASISTENTES Y OTROS PROCESOS
+INSTALACIÓN
+1. Conserva una copia de los archivos de tu proyecto de Apps Script.
+2. Reemplaza completo Código.gs y completo Index.html con los archivos de esta misma versión. No mezcles archivos de distintas entregas.
+3. Guarda ambos archivos y actualiza la implementación web existente a una nueva versión para conservar su dirección habitual.
+4. Recarga las pestañas del formulario después de actualizar la implementación.
+No vuelvas a migrar el libro integrado ni elimines hojas para instalar esta actualización.
 
-INSTALAR
-1. Conserva una copia de los dos archivos actuales del proyecto.
-2. Reemplaza TODO el contenido de Código.gs por Codigo-gestion-integral.gs.txt.
-3. Reemplaza TODO el contenido de Index.html por Index-gestion-integral.html.txt. No lo pegues al final del archivo anterior.
-4. Guarda el proyecto. Para ver el cambio en la dirección habitual del formulario, actualiza su implementación web a una nueva versión desde Implementar > Gestionar implementaciones > Editar.
-5. Recarga el formulario en cada ventana abierta después de publicar ambos archivos.
-Esta versión corresponde al libro ya integrado por periodos. No vuelvas a migrar ni borres hojas para instalar este ajuste.
+Esta versión incluye responsables por periodo, vista Todos, identificación de asistentes, reasignación de estudiantes, actualización de datos de contacto y seguimientos anuales de otros procesos separados de matrícula. Matriculado conserva su resultado favorable aunque no se haya obtenido respuesta al contacto.
 
-VISTA Y PERSONA QUE REGISTRA
-El selector superior permite Todos los responsables o un responsable con estudiantes asignados en el periodo seleccionado. No muestra personas sin asignaciones en ese periodo.
-Todos los responsables muestra el listado general; no es una persona ni un autor de registros.
-Los formularios muestran Registrado por y Tipo de registro. Elige el nombre real de quien hace el registro. Si es un ayudante, selecciona su nombre y Registrado por asistente. Debe estar registrado y activo en Responsables; no necesita tener estudiantes asignados para poder documentar su gestión.
-La identidad elegida en otra ventana no sustituye al autor de un guardado en curso en esta ventana. El último registro de matrícula se consulta por persona que registró y periodo, y no por responsable asignado al estudiante.
-Esto no introduce cuentas nuevas, autenticación individual ni permisos de superusuario. Se conserva el acceso existente al formulario y la selección explícita del autor.
-
-ASIGNACIÓN Y CONTACTO
-En Información académica, Cambiar responsable del periodo permite elegir un responsable activo e indicar el motivo. Solo cambia la asignación de ese estudiante en el periodo abierto seleccionado. Conserva los autores anteriores y registra el cambio en el historial. Si otra persona cambió antes la asignación, se solicita volver a consultarla.
-Actualizar datos de contacto aparece junto a la identidad del estudiante. Se retiró Ver o completar responsable.
-Contactar estudiante tiene una animación continua suave; se respeta la preferencia del dispositivo de reducir movimiento.
-La sección antes redundante muestra Siguiente acción recomendada según la situación del estudiante.
-
-RESULTADO FAVORABLE
-Puede registrarse Matriculado junto con Respondió: No. La matrícula sigue contando como resultado favorable y la respuesta al contacto queda documentada de forma independiente.
-
-OTROS PROCESOS DURANTE EL AÑO
-En Gestionar, elige Otros procesos · anual. Busca en la ficha general, selecciona año, proceso, resultado, canal y observaciones. Puede registrarse un estudiante sin asignación en el periodo actual si ya existe en la ficha general.
-Estos movimientos se almacenan aparte y aparecen identificados en el historial general junto a los movimientos de matrícula. No cambian los estados, contadores ni resultados de matrícula. La restricción No contactar impide registrar contacto externo desde este formulario; permite documentar una gestión interna.
-El historial muestra el nombre de quien registró y si intervino como asistente. Los cambios de asignación son eventos de consulta. Un seguimiento de otro proceso puede eliminarse mediante su opción de eliminación sin borrar matrícula.
-Se crean una sola vez, cuando se necesitan, tres hojas auxiliares globales: CONTEXTO_SEGUIMIENTOS, SEGUIMIENTOS_PROCESOS y CAMBIOS_ASIGNACION. No se crean hojas por semestre. No elimines estas hojas.
-
-CONEXIÓN Y GUARDADO
-Ningún código puede garantizar que la red o Google nunca fallen. Esta versión detecta desconexión, conserva el formulario ante errores, bloquea cambios durante el guardado y reintenta únicamente lecturas transitorias. No reenvía guardados automáticamente.
-Los formularios principales de matrícula y de otros procesos usan identificadores de solicitud para reconocer un reintento idéntico confirmado sin duplicar el registro. Después de un error, conserva la ventana y consulta el historial si existe duda sobre la confirmación. Cambiar el contenido inicia una solicitud diferente.
-No cierres ni recargues una pestaña con un borrador pendiente: conservarlo ante un error de envío no equivale a una copia de seguridad permanente.
-
-VERIFICACIÓN REALIZADA
-Sintaxis de Código.gs y 15 bloques de scripts HTML; copias TXT idénticas.
-Pruebas simuladas del libro: importación, 3.147 estudiantes, filtros/páginas, periodos, concurrencia, eliminación y recuperación; responsables asignados, autores en ventanas distintas, asistentes, reasignación, matrícula sin respuesta y procesos independientes.
-Navegador aislado: selectores, Todos, asistente, registro anual, desconexión sin envío, recuperación, protección de borrador, resumen automático, eliminación y tamaños de 320, 768 y 1440 px. Sin errores JavaScript en las pruebas.
-No se modificó el libro real, no se enviaron correos y no se registraron estudiantes o seguimientos ficticios en servicios reales. Esta copia se conserva en GitHub como respaldo; no se publicó en Apps Script.
+La actualización en GitHub no publica automáticamente el formulario en Apps Script. No se modificaron el libro ni los registros reales durante esta sustitución.
