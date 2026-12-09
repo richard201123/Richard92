@@ -1,14 +1,5 @@
-CRM DE SEGUIMIENTO ACADÉMICO — GESTIÓN INTEGRAL
+VERSIÓN ACCIONES Y ENCARGADOS
 
-Esta versión fue confirmada como funcional por el usuario y sustituye la versión anterior de la rama main. Se conservan completos Código.gs e Index.html de la rama respaldo/gestion-integral-2026-12-04.
-
-INSTALACIÓN
-1. Conserva una copia de los archivos de tu proyecto de Apps Script.
-2. Reemplaza completo Código.gs y completo Index.html con los archivos de esta misma versión. No mezcles archivos de distintas entregas.
-3. Guarda ambos archivos y actualiza la implementación web existente a una nueva versión para conservar su dirección habitual.
-4. Recarga las pestañas del formulario después de actualizar la implementación.
-No vuelvas a migrar el libro integrado ni elimines hojas para instalar esta actualización.
-
-Esta versión incluye responsables por periodo, vista Todos, identificación de asistentes, reasignación de estudiantes, actualización de datos de contacto y seguimientos anuales de otros procesos separados de matrícula. Matriculado conserva su resultado favorable aunque no se haya obtenido respuesta al contacto.
-
-La actualización en GitHub no publica automáticamente el formulario en Apps Script. No se modificaron el libro ni los registros reales durante esta sustitución.
+Archivos completos de la entrega anterior a los ajustes de Acciones por hover y clasificación de cargues nuevos/antiguos.
+Reemplaza ambos archivos en Apps Script, guarda y actualiza la implementación web a una nueva versión. No requiere migración.
+Esta actualización de GitHub no despliega automáticamente la aplicación ni modifica el libro.
